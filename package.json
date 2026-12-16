@@ -1,0 +1,19 @@
+{
+  "name": "esmart-learning-webapp",
+  "version": "1.0.0",
+  "description": "ESmart-Learning · Get Ready for Starter 1 Classroom & Self-Practice Web App (MySQL + Docker + AWS Ready)",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "db:init": "node db/init-db.js",
+    "db:migrate:json": "node db/migrate-json-to-mysql.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mysql2": "^3.27.0"
+  }
+}

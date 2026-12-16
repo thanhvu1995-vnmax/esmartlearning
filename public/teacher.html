@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giảng viên · ESmart-Learning Classroom Console (24 bài · 60 phút)</title>
+  <meta name="description" content="Bảng điều khiển Giảng viên ESmart-Learning: trình chiếu đồng bộ 24 bài học và giáo án 60 phút." />
+  <link rel="stylesheet" href="/css/styles.css?v=4" />
+</head>
+<body>
+  <!-- Teacher Auth Gate Overlay (shown only if not authenticated) -->
+  <div id="teacher-auth-gate" class="portal-wrap hidden">
+    <div class="role-card" style="max-width:460px;margin:40px auto;">
+      <div>
+        <span class="role-badge teacher">XÁC THỰC GIẢNG VIÊN · ESmart-Learning</span>
+        <h1 class="role-title">Đăng nhập Bảng điều khiển</h1>
+        <p class="role-desc">Nhập tài khoản Giảng viên để truy cập giáo án 60 phút, ghi chú bài giảng và điều khiển màn hình Học sinh.</p>
+      </div>
+      <form id="gate-login-form" class="form-stack">
+        <div>
+          <label for="gate-username" class="field-label">Tên đăng nhập (mặc định: <code>teacher</code>)</label>
+          <input id="gate-username" type="text" class="text-input" value="teacher" required />
+        </div>
+        <div>
+          <label for="gate-pin" class="field-label">Mật khẩu / Mã PIN (mặc định: <code>esmart2026</code>)</label>
+          <input id="gate-pin" type="password" class="text-input" value="esmart2026" required />
+        </div>
+        <div id="gate-error" class="form-error" role="alert"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">Mở Bảng điều khiển</button>
+          <a href="/teacher-login.html" class="btn btn-outline">Trang đăng nhập</a>
+          <a href="/" class="btn btn-outline">Trang chủ</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Teacher Console -->
+  <div id="teacher-app" class="hidden">
+    <header class="teacher-topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <h1 class="topbar-title">ESmart-Learning · GIẢNG VIÊN</h1>
+          <span class="room-pill" id="t-room-pill">ESMART-S1</span>
+          <span class="meta-chip" id="t-teacher-name-chip">👩‍🏫 Giảng viên</span>
+          <button id="btn-copy-student-link" type="button" class="btn btn-outline btn-sm" title="Sao chép link vào lớp cho học sinh">Sao chép link HS</button>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="broadcast-group" role="group" aria-label="Chế độ phát tới học sinh">
+            <button type="button" id="bc-live" class="bc-btn is-live" data-bc="live">LIVE Đang chiếu</button>
+            <button type="button" id="bc-frozen" class="bc-btn" data-bc="frozen">FREEZE Khóa HS</button>
+            <button type="button" id="bc-paused" class="bc-btn" data-bc="paused">PAUSE Tạm ẩn</button>
+          </div>
+
+          <div class="timer-box">
+            <span id="t-timer-display" class="timer-digits">60:00</span>
+            <button id="t-timer-toggle" type="button" class="btn btn-primary btn-sm">Bắt đầu</button>
+            <button id="t-timer-reset" type="button" class="btn btn-outline btn-sm">60'</button>
+            <select id="t-timer-preset" aria-label="Chọn mốc thời gian" style="border:1px solid var(--border);border-radius:5px;padding:3px;font-size:11px;">
+              <option value="3600">60 phút</option>
+              <option value="900">15 phút</option>
+              <option value="600">10 phút</option>
+              <option value="300">5 phút</option>
+            </select>
+            <label style="display:inline-flex;align-items:center;gap:3px;font-size:11px;cursor:pointer;" title="Hiển thị đồng hồ trên màn hình học sinh">
+              <input id="t-show-timer-hs" type="checkbox" checked /> HS
+            </label>
+          </div>
+
+          <div class="stars-box">
+            <span>🐯 <strong id="star-tiger">0</strong></span>
+            <button type="button" class="star-btn" data-star="tiger" data-delta="1">+</button>
+            <button type="button" class="star-btn" data-star="tiger" data-delta="-1">-</button>
+            <span style="margin-left:4px;">🐼 <strong id="star-panda">0</strong></span>
+            <button type="button" class="star-btn" data-star="panda" data-delta="1">+</button>
+            <button type="button" class="star-btn" data-star="panda" data-delta="-1">-</button>
+          </div>
+
+          <button id="btn-toggle-roster" type="button" class="btn btn-outline btn-sm roster-btn">
+            Học sinh (<span id="roster-count">0</span>)
+            <span id="roster-hand-badge" class="hand-badge hidden">✋ 0</span>
+          </button>
+
+          <a href="/" class="btn btn-outline btn-sm">Trang chủ</a>
+          <button id="btn-teacher-logout" type="button" class="btn btn-outline btn-sm">Thoát</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="teacher-nav-bar" aria-label="Chức năng giảng viên">
+      <div class="teacher-nav-inner">
+        <div class="tabs-strip">
+          <button type="button" class="tab-btn active" data-tab="slides">1. Trình chiếu Slide (24 bài)</button>
+          <button type="button" class="tab-btn" data-tab="plans">2. Giáo án 60 phút (24 bài)</button>
+          <button type="button" class="tab-btn" data-tab="syllabus">3. Giáo trình Starter 1 (24 buổi)</button>
+          <button type="button" class="tab-btn" data-tab="worksheets">4. Phiếu bài tập &amp; Rubric</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div id="copy-toast" style="font-size:12px;font-weight:700;color:var(--green);"></div>
+          <a href="/practice.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📝 Xem Bài tập HS ↗</a>
+        </div>
+      </div>
+    </nav>
+
+    <div id="roster-drawer" class="hidden" style="max-width:1400px;margin:12px auto 0;padding:0 16px;">
+      <div class="roster-panel">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <strong>Danh sách Học sinh đang kết nối (<span id="roster-drawer-count">0</span>)</strong>
+          <div style="display:flex;gap:8px;">
+            <button id="btn-ack-all-hands" type="button" class="btn btn-outline btn-sm">Hạ tất cả tay giơ</button>
+            <button id="btn-close-roster" type="button" class="btn btn-outline btn-sm">Đóng</button>
+          </div>
+        </div>
+        <div id="roster-list" class="roster-grid"></div>
+      </div>
+    </div>
+
+    <div id="teacher-shell" class="teacher-shell">
+      <aside id="lesson-sidebar" class="lesson-sidebar" aria-label="Danh sách 24 bài học"></aside>
+      <main id="teacher-main" class="teacher-main-col"></main>
+    </div>
+  </div>
+
+  <script src="/js/svg-library.js?v=2"></script>
+  <script src="/js/slide-renderer.js?v=2"></script>
+  <script src="/js/teacher.js?v=2"></script>
+</body>
+</html>

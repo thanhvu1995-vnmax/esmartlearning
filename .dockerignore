@@ -1,0 +1,9 @@
+node_modules
+.env
+.env.local
+.git
+.gitignore
+*.zip
+*.log
+data/practice-store.json
+data/teachers-fallback.json

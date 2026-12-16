@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+*.pem
+*.key
+
+# Logs & Backups
+*.log
+npm-debug.log*
+backups/
+*.sql.gz
+*.bak
+
+# Archives & OS files
+*.zip
+.DS_Store
+Thumbs.db
+
+# Local fallback JSON runtime data (do not commit user/session data)
+data/practice-store.json
+data/teachers-fallback.json

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bài Tập Về Nhà · 10 Chủ Đề (1.000 Từ Vựng) · ESmart-Learning</title>
+  <meta name="description" content="Không gian tự ôn luyện từ vựng tiếng Anh ESmart-Learning 10 chủ đề (1.000 từ) với đăng nhập học sinh, biểu đồ tiến độ hàng ngày và popup học tập tối giản cho di động." />
+  <link rel="stylesheet" href="/css/styles.css?v=4" />
+  <link rel="stylesheet" href="/css/practice.css?v=3" />
+</head>
+<body class="practice-page">
+  <!-- 1. STUDENT AUTHENTICATION GATE -->
+  <div id="auth-screen" class="auth-screen hidden"></div>
+
+  <!-- 2. MAIN STUDENT HUB (TOPICS / STATS & CHARTS / ACCOUNT) -->
+  <div id="hub-screen" class="hub-screen hidden">
+    <header class="hub-topbar">
+      <div class="hub-topbar-inner">
+        <div class="hub-brand-group">
+          <a href="/student-login.html" class="btn btn-outline btn-sm" title="Về Cổng Học sinh (Lớp học & Bài tập)">🏠</a>
+          <div class="hub-user-badge" id="hub-user-badge">
+            <span id="hub-user-avatar">🐯</span>
+            <div>
+              <div id="hub-user-name" class="hub-user-name">Học sinh</div>
+              <div id="hub-user-sub" class="hub-user-sub">Hôm nay: 0 mới · 0 ôn</div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="hub-desktop-tabs" aria-label="Menu chính học sinh">
+          <button type="button" data-hub-tab="topics" class="hub-tab-btn is-active">📚 10 Chủ đề (1.000 từ)</button>
+          <button type="button" data-hub-tab="stats" class="hub-tab-btn">📊 Thống kê &amp; Lịch sử</button>
+          <button type="button" data-hub-tab="account" class="hub-tab-btn">👤 Tài khoản</button>
+        </nav>
+
+        <div class="hub-right-pills">
+          <span class="stat-pill stars" id="top-stars-pill">⭐ 0</span>
+          <button type="button" id="btn-sound-toggle" class="btn btn-outline btn-sm" aria-pressed="true" title="Bật/Tắt âm thanh">🔊</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="hub-main" class="hub-main"></main>
+
+    <!-- Mobile Bottom Tab Bar (visible on mobile < 768px) -->
+    <nav class="mobile-bottom-nav" aria-label="Điều hướng di động">
+      <button type="button" data-hub-tab="topics" class="mobile-nav-btn is-active">
+        <span class="mnav-ico">📚</span>
+        <span>Chủ đề</span>
+      </button>
+      <button type="button" data-hub-tab="stats" class="mobile-nav-btn">
+        <span class="mnav-ico">📊</span>
+        <span>Thống kê</span>
+      </button>
+      <button type="button" data-hub-tab="account" class="mobile-nav-btn">
+        <span class="mnav-ico">👤</span>
+        <span>Tài khoản</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 3. DISTRACTION-FREE FULLSCREEN STUDY POPUP MODAL -->
+  <div id="study-popup" class="study-popup-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="popup-topic-title"></div>
+
+  <!-- Scripts: SVG library + 10 Vocab Packs + Loader + Auth + Charts + Controller -->
+  <script src="/js/svg-library.js?v=2"></script>
+  <script src="/js/vocab-packs/health.js?v=1"></script>
+  <script src="/js/vocab-packs/music.js?v=1"></script>
+  <script src="/js/vocab-packs/education.js?v=1"></script>
+  <script src="/js/vocab-packs/movies.js?v=1"></script>
+  <script src="/js/vocab-packs/sports.js?v=1"></script>
+  <script src="/js/vocab-packs/people.js?v=1"></script>
+  <script src="/js/vocab-packs/jobs.js?v=1"></script>
+  <script src="/js/vocab-packs/fashion.js?v=1"></script>
+  <script src="/js/vocab-packs/transport.js?v=1"></script>
+  <script src="/js/vocab-packs/weather.js?v=1"></script>
+  <script src="/js/practice-data.js?v=2"></script>
+  <script src="/js/practice-auth.js?v=2"></script>
+  <script src="/js/practice-charts.js?v=2"></script>
+  <script src="/js/practice.js?v=3"></script>
+</body>
+</html>

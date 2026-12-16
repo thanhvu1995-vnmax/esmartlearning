@@ -1,0 +1,68 @@
+services:
+  esmartlearning-app:
+    build: .
+    image: esmartlearning:latest
+    container_name: esmartlearning-app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${HOST_PORT:-3001}:3000"
+    env_file:
+      - .env
+    environment:
+      PORT: "3000"
+      NODE_ENV: "production"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - esmartlearning-internal
+      - shared-proxy-net
+
+  # Tuỳ chọn: Chạy MySQL 8.0 ngay trên EC2 nếu chưa dùng AWS RDS
+  # Khởi chạy bằng lệnh: docker compose -f docker-compose.prod.yml --profile local-mysql up -d
+  esmartlearning-mysql:
+    image: mysql:8.0
+    container_name: esmartlearning-mysql
+    profiles: ["local-mysql"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3306:3306"
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-esmart_learning}
+      MYSQL_USER: ${DB_USER:-esmart_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-esmart_secret_pass}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_secret_pass}
+    volumes:
+      - esmartlearning_mysql_data:/var/lib/mysql
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - esmartlearning-internal
+
+networks:
+  esmartlearning-internal:
+    driver: bridge
+  shared-proxy-net:
+    external: true
+
+volumes:
+  esmartlearning_mysql_data:

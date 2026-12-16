@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học sinh · ESmart-Learning Live Classroom</title>
+  <meta name="description" content="Màn hình học sinh xem slide bài giảng đồng bộ trực tiếp từ Giảng viên ESmart-Learning." />
+  <link rel="stylesheet" href="/css/styles.css?v=4" />
+</head>
+<body class="student-shell">
+  <!-- Student Quick Join Gate (if opened directly without session) -->
+  <div id="student-join-gate" class="portal-wrap hidden">
+    <div class="role-card" style="max-width:460px;margin:40px auto;">
+      <div>
+        <span class="role-badge student">LỚP HỌC TRỰC TUYẾN · ESmart-Learning</span>
+        <h1 class="role-title">Tham gia lớp học ESmart-Learning</h1>
+        <p class="role-desc">Nhập tên của em và mã phòng do thầy/cô cung cấp, hoặc đăng nhập Cổng Học sinh để dùng chung lớp học và bài tập về nhà.</p>
+      </div>
+      <form id="s-gate-form" class="form-stack">
+        <div>
+          <label for="s-gate-name" class="field-label">Tên của em</label>
+          <input id="s-gate-name" type="text" class="text-input" placeholder="Ví dụ: Bé Minh" maxlength="40" required />
+        </div>
+        <div>
+          <label for="s-gate-room" class="field-label">Mã phòng</label>
+          <input id="s-gate-room" type="text" class="text-input" value="ESMART-S1" required />
+        </div>
+        <div id="s-gate-err" class="form-error" role="alert"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="submit" class="btn btn-coral" style="flex:1;">Vào xem bài giảng ➔</button>
+          <a href="/student-login.html" class="btn btn-green">🎒 Đăng nhập Học sinh</a>
+          <a href="/" class="btn btn-outline">Trang chủ</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Live Synced Student Classroom View (NO navigation, NO notes, NO lesson plans!) -->
+  <div id="student-app" class="hidden" style="display:flex;flex-direction:column;min-height:100vh;">
+    <header class="student-topbar">
+      <div class="student-topbar-inner">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span id="s-live-pill" class="live-status-pill">● LIVE</span>
+          <h1 style="margin:0;font-size:15px;font-weight:800;color:var(--navy);" id="s-lesson-label">ESmart-Learning</h1>
+          <span class="meta-chip" id="s-slide-label">Slide 1</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div id="s-timer-wrap" class="timer-box hidden">
+            <span>⏱</span>
+            <span id="s-timer-display" class="timer-digits">60:00</span>
+          </div>
+          <div id="s-stars-wrap" class="stars-box hidden">
+            <span>🐯 <strong id="s-star-tiger">0</strong></span>
+            <span>🐼 <strong id="s-star-panda">0</strong></span>
+          </div>
+          <span class="meta-chip" id="s-student-name-chip">Học sinh</span>
+          <button id="btn-raise-hand" type="button" class="btn btn-outline btn-sm">Giơ tay ✋</button>
+          <button id="btn-student-leave" type="button" class="btn btn-outline btn-sm">Rời lớp</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="student-stage-wrap" class="student-stage-wrap">
+      <div id="student-slide-container"></div>
+    </main>
+  </div>
+
+  <script src="/js/svg-library.js?v=2"></script>
+  <script src="/js/slide-renderer.js?v=2"></script>
+  <script src="/js/student.js?v=2"></script>
+</body>
+</html>

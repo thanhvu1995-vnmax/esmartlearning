@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ESmart-Learning · Classroom &amp; Self-Practice Web App</title>
+  <meta name="description" content="ESmart-Learning: Ứng dụng giảng dạy tương tác trọn bộ 24 bài học (giáo án 60 phút, slide đồng bộ thời gian thực) và kho 1.000 từ vựng tự ôn luyện." />
+  <link rel="stylesheet" href="/css/styles.css?v=4" />
+</head>
+<body>
+  <header class="site-top-nav">
+    <div class="site-nav-inner">
+      <a href="/" class="site-nav-brand">🎓 ESmart-Learning</a>
+      <nav class="site-nav-links" aria-label="Điều hướng chính">
+        <a href="/" class="site-nav-link is-active">🏫 Trang chủ</a>
+        <a href="/teacher-login.html" class="site-nav-link">👩‍🏫 Đăng nhập Giảng viên</a>
+        <a href="/student-login.html" class="site-nav-link is-highlight">🎒 Đăng nhập Học sinh</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="portal-wrap">
+    <header class="portal-header">
+      <div>
+        <span class="brand-eyebrow">ESmart-Learning · CLASSROOM &amp; HOMEWORK PLATFORM</span>
+        <h1 class="portal-h1">ESmart-Learning – English Starter 1</h1>
+        <p class="portal-sub">Trọn bộ 24 bài giảng &amp; giáo án 60 phút · Đồng bộ trực tiếp Giảng viên – Học sinh &amp; Kho 1.000 từ vựng tự luyện tại nhà</p>
+      </div>
+      <div class="portal-meta-badges">
+        <span class="meta-chip">Tiểu học · Pre-A1</span>
+        <span class="meta-chip">24 buổi × 60 phút</span>
+        <span class="meta-chip">1.000 Từ vựng · MySQL</span>
+        <span class="meta-chip" id="portal-room-chip">Mã phòng: ESMART-S1</span>
+      </div>
+    </header>
+
+    <section class="portal-roles-grid" aria-label="Chọn cổng đăng nhập">
+      <!-- Portal 1: Dedicated Teacher Login -->
+      <article class="role-card">
+        <div>
+          <div class="role-card-head">
+            <span class="role-badge teacher">CỔNG 1 · GIẢNG VIÊN</span>
+          </div>
+          <h2 class="role-title">Đăng nhập Giảng viên</h2>
+          <p class="role-desc">Trang đăng nhập riêng dành cho thầy/cô để điều khiển trình chiếu 24 bài học, xem giáo án 60 phút và quản lý lớp học trực tuyến.</p>
+          <ul class="role-features" style="margin-top:12px;">
+            <li><strong>24 Giáo án chi tiết 60 phút</strong> (Hello!, Units 1–5, Practice &amp; Final Tests)</li>
+            <li><strong>215 Slide tương tác</strong> kèm Ghi chú Giảng viên &amp; Audio Scripts bảo mật</li>
+            <li><strong>Điều khiển đồng bộ Live / Freeze / Pause</strong> tới màn hình Học sinh</li>
+            <li><strong>Đồng hồ đếm ngược 60'</strong>, Bảng sao đội thi &amp; Nhận tín hiệu giơ tay</li>
+          </ul>
+        </div>
+
+        <div class="form-stack">
+          <div id="portal-teacher-status" style="font-size:12px;font-weight:700;color:var(--ink-muted);">
+            Tài khoản mặc định: <code>teacher</code> / <code>esmart2026</code>
+          </div>
+          <a id="btn-teacher-login-portal" href="/teacher-login.html" class="btn btn-primary" style="min-height:44px;">👩‍🏫 Mở trang Đăng nhập Giảng viên ➔</a>
+        </div>
+      </article>
+
+      <!-- Portal 2: Dedicated Student Login (Merged Classroom + Homework) -->
+      <article class="role-card">
+        <div>
+          <div class="role-card-head">
+            <span class="role-badge student">CỔNG 2 · HỌC SINH (LỚP HỌC &amp; BÀI TẬP)</span>
+          </div>
+          <h2 class="role-title">Đăng nhập Học sinh</h2>
+          <p class="role-desc">Trang đăng nhập riêng dành cho học sinh — gộp chung menu <strong>Vào lớp học ngay</strong> và <strong>Bài tập về nhà</strong> trong cùng một tài khoản.</p>
+          <ul class="role-features" style="margin-top:12px;">
+            <li><strong>🏫 Vào lớp học ngay:</strong> Đồng bộ slide theo thầy/cô &amp; nút <strong>Giơ tay ✋</strong></li>
+            <li><strong>📝 Bài tập về nhà (1.000 từ · 10 chủ đề):</strong> Flashcard câu hỏi đố &amp; Điền từ</li>
+            <li><strong>📱 Popup học tập tối giản:</strong> Tự động ẩn menu phụ khi học trên điện thoại</li>
+            <li><strong>📊 Biểu đồ &amp; Lịch sử học:</strong> Thống kê từ mới học &amp; học lại từng ngày</li>
+          </ul>
+        </div>
+
+        <div class="form-stack">
+          <div id="portal-student-status" style="font-size:12px;font-weight:700;color:var(--ink-muted);">
+            Tài khoản mẫu học sinh: <code>demo</code> / <code>1234</code>
+          </div>
+          <a id="btn-student-login-portal" href="/student-login.html" class="btn btn-coral" style="min-height:44px;">🎒 Mở trang Đăng nhập Học sinh ➔</a>
+        </div>
+      </article>
+    </section>
+
+    <footer class="portal-footer-bar">
+      <div id="lan-info-text">Đang tải thông tin kết nối ESmart-Learning...</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a id="portal-download-zip" href="/api/download-zip" class="btn btn-outline btn-sm">⬇ Tải Project (.zip)</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="/js/portal.js?v=2"></script>
+</body>
+</html>
