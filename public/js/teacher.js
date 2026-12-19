@@ -4,6 +4,11 @@
   const esc = window.IGEM_ESC || ((s) => String(s || ""));
 
   const state = {
+    teacher: null,
+    inviteCodes: [],
+    lastCreatedCode: "",
+    inviteMsg: "",
+    inviteError: "",
     curriculum: null, // { courseMeta, outcomes, colFSteps, commonEnglishMap, rubric, syllabus, lessons, roomState }
     activeTab: "slides",
     viewLessonId: 1,
@@ -56,8 +61,14 @@
     }
     document.getElementById("teacher-auth-gate").classList.add("hidden");
     document.getElementById("teacher-app").classList.remove("hidden");
+    state.teacher = me.teacher || null;
+    const isCenterAdmin = Boolean(state.teacher?.canManageInviteCodes || state.teacher?.role === "center_admin");
     const tName = document.getElementById("t-teacher-name-chip");
-    if (tName && me.teacher) tName.textContent = `👩‍🏫 ${me.teacher.displayName || me.teacher.username}`;
+    if (tName && me.teacher) {
+      tName.textContent = `${isCenterAdmin ? "👑" : "👩‍🏫"} ${me.teacher.displayName || me.teacher.username}`;
+    }
+    const invTabBtn = document.getElementById("tab-btn-invite-codes");
+    if (invTabBtn) invTabBtn.classList.toggle("hidden", !isCenterAdmin);
     const rPill = document.getElementById("t-room-pill");
     if (rPill && me.roomCode) rPill.textContent = me.roomCode;
     await loadCurriculum();
@@ -262,7 +273,210 @@
     if (state.activeTab === "slides") renderSlidesTab(main);
     else if (state.activeTab === "plans") renderPlansTab(main);
     else if (state.activeTab === "syllabus") renderSyllabusTab(main);
+    else if (state.activeTab === "invite-codes") renderInviteCodesTab(main);
     else renderWorksheetsTab(main);
+  }
+
+  async function loadInviteCodes() {
+    try {
+      const res = await fetch("/api/teacher/invite-codes");
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        state.inviteError = data.error || "Không tải được danh sách mã xác thực.";
+        return;
+      }
+      state.inviteCodes = data.codes || [];
+      state.inviteError = "";
+    } catch {
+      state.inviteError = "Lỗi kết nối máy chủ khi tải mã xác thực.";
+    }
+  }
+
+  function inviteStatusBadge(status) {
+    if (status === "active") return `<span style="padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:var(--green-soft);color:#166534;border:1px solid var(--green);">Đang hoạt động</span>`;
+    if (status === "exhausted") return `<span style="padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:var(--yellow-soft);color:#854D0E;border:1px solid var(--yellow);">Đã hết lượt</span>`;
+    if (status === "expired") return `<span style="padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:var(--coral-soft);color:#9A3412;border:1px solid var(--coral);">Đã hết hạn</span>`;
+    return `<span style="padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:var(--red-soft);color:var(--red);border:1px solid var(--red);">Đã thu hồi</span>`;
+  }
+
+  function renderInviteCodesTab(main) {
+    const canManage = Boolean(state.teacher?.canManageInviteCodes || state.teacher?.role === "center_admin");
+    if (!canManage) {
+      main.innerHTML = `<section class="plan-card"><h2 style="margin:0;color:var(--navy);">Không có quyền truy cập</h2><p style="margin:8px 0 0;color:var(--ink-muted);">Chỉ tài khoản Quản trị Giảng viên trung tâm mới có quyền tạo và quản lý mã xác thực.</p></section>`;
+      return;
+    }
+
+    const fmtDate = (iso) => {
+      if (!iso) return "Không giới hạn";
+      try {
+        return new Date(iso).toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      } catch {
+        return iso;
+      }
+    };
+
+    const rowsHtml = state.inviteCodes.length
+      ? `<div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;">
+            <thead>
+              <tr style="text-align:left;border-bottom:2px solid var(--border);color:var(--ink-muted);">
+                <th style="padding:10px 8px;">Mã xác thực</th>
+                <th style="padding:10px 8px;">Ghi chú / Đợt cấp</th>
+                <th style="padding:10px 8px;">Lượt dùng</th>
+                <th style="padding:10px 8px;">Hết hạn</th>
+                <th style="padding:10px 8px;">Trạng thái</th>
+                <th style="padding:10px 8px;text-align:right;">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${state.inviteCodes
+                .map(
+                  (c) => `
+                  <tr style="border-bottom:1px solid var(--border-soft);">
+                    <td style="padding:10px 8px;font-family:var(--font-mono);font-weight:800;color:var(--navy);">${esc(c.code)}</td>
+                    <td style="padding:10px 8px;">${esc(c.label || "—")}</td>
+                    <td style="padding:10px 8px;font-weight:700;">${c.usedCount} / ${c.maxUses}</td>
+                    <td style="padding:10px 8px;color:var(--ink-muted);">${esc(fmtDate(c.expiresAt))}</td>
+                    <td style="padding:10px 8px;">${inviteStatusBadge(c.status)}</td>
+                    <td style="padding:10px 8px;text-align:right;white-space:nowrap;">
+                      <button type="button" class="btn btn-outline btn-sm" data-copy-code="${esc(c.code)}">Sao chép</button>
+                      ${
+                        c.status === "active"
+                          ? `<button type="button" class="btn btn-outline btn-sm" style="border-color:var(--red);color:var(--red);margin-left:4px;" data-revoke-code="${esc(c.code)}">Thu hồi</button>`
+                          : ""
+                      }
+                    </td>
+                  </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>`
+      : `<div style="padding:20px;text-align:center;color:var(--ink-muted);font-size:14px;">Chưa có mã xác thực trung tâm nào. Hãy tạo mã mới ở biểu mẫu bên trên.</div>`;
+
+    main.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:16px;max-width:1080px;margin:0 auto;">
+        <section class="plan-card" style="padding:18px 20px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+            <div>
+              <h2 style="margin:0;color:var(--navy);font-size:20px;">🔐 Quản lý Mã xác thực trung tâm</h2>
+              <p style="margin:4px 0 0;color:var(--ink-muted);font-size:13px;">Tạo mã mời để giảng viên mới đăng ký tại <code>/teacher-login.html</code>. Không còn sử dụng tài khoản demo mặc định.</p>
+            </div>
+            <button type="button" id="btn-refresh-invites" class="btn btn-outline btn-sm">↻ Tải lại danh sách</button>
+          </div>
+
+          <form id="create-invite-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end;background:var(--bg-subtle);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;">
+            <div>
+              <label for="inv-label" class="field-label">Ghi chú / Đợt cấp</label>
+              <input id="inv-label" type="text" class="text-input" placeholder="VD: Giảng viên cơ sở 1" maxlength="120" />
+            </div>
+            <div>
+              <label for="inv-max-uses" class="field-label">Số lượt sử dụng tối đa</label>
+              <input id="inv-max-uses" type="number" class="text-input" min="1" max="100" value="5" required />
+            </div>
+            <div>
+              <label for="inv-days" class="field-label">Hạn sử dụng (ngày, 0 = vô hạn)</label>
+              <input id="inv-days" type="number" class="text-input" min="0" max="365" value="30" required />
+            </div>
+            <div>
+              <label for="inv-custom" class="field-label">Mã tùy chỉnh (để trống tự sinh)</label>
+              <input id="inv-custom" type="text" class="text-input" placeholder="VD: ZEN-CS1-2026" maxlength="32" />
+            </div>
+            <button type="submit" class="btn btn-coral" style="min-height:42px;">+ Tạo mã xác thực</button>
+          </form>
+
+          ${
+            state.lastCreatedCode
+              ? `<div style="margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--green-soft);border:1px solid var(--green);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                  <div style="font-size:13px;font-weight:700;color:#166534;">
+                    ✅ Đã tạo mã mới: <code style="font-size:15px;font-weight:800;background:#FFFFFF;padding:2px 8px;border-radius:6px;border:1px solid var(--green);">${esc(state.lastCreatedCode)}</code>
+                  </div>
+                  <button type="button" class="btn btn-green btn-sm" data-copy-code="${esc(state.lastCreatedCode)}">Sao chép mã</button>
+                </div>`
+              : ""
+          }
+          ${state.inviteMsg ? `<div style="margin-top:10px;font-size:13px;font-weight:700;color:#166534;">${esc(state.inviteMsg)}</div>` : ""}
+          ${state.inviteError ? `<div class="form-error" style="margin-top:10px;">${esc(state.inviteError)}</div>` : ""}
+        </section>
+
+        <section class="plan-card" style="padding:18px 20px;">
+          <h3 style="margin:0 0 12px;color:var(--navy);font-size:16px;">Danh sách mã đã phát hành (${state.inviteCodes.length})</h3>
+          ${rowsHtml}
+        </section>
+      </div>
+    `;
+
+    document.getElementById("btn-refresh-invites")?.addEventListener("click", async () => {
+      state.inviteMsg = "";
+      await loadInviteCodes();
+      renderInviteCodesTab(main);
+    });
+
+    document.getElementById("create-invite-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      state.inviteError = "";
+      state.inviteMsg = "";
+      const payload = {
+        label: document.getElementById("inv-label").value.trim(),
+        maxUses: Number(document.getElementById("inv-max-uses").value || 5),
+        expiresInDays: Number(document.getElementById("inv-days").value),
+        customCode: document.getElementById("inv-custom").value.trim(),
+      };
+      try {
+        const res = await fetch("/api/teacher/invite-codes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          state.inviteError = data.error || "Không tạo được mã xác thực.";
+        } else {
+          state.lastCreatedCode = data.inviteCode?.code || "";
+          await loadInviteCodes();
+        }
+      } catch {
+        state.inviteError = "Lỗi kết nối khi tạo mã xác thực.";
+      }
+      renderInviteCodesTab(main);
+    });
+
+    main.querySelectorAll("[data-copy-code]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const code = btn.dataset.copyCode || "";
+        try {
+          await navigator.clipboard.writeText(code);
+        } catch {}
+        state.inviteMsg = `Đã sao chép mã: ${code}`;
+        renderInviteCodesTab(main);
+      });
+    });
+
+    main.querySelectorAll("[data-revoke-code]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const code = btn.dataset.revokeCode || "";
+        state.inviteError = "";
+        state.inviteMsg = "";
+        try {
+          const res = await fetch("/api/teacher/invite-codes/revoke", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ code }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            state.inviteError = data.error || "Không thu hồi được mã.";
+          } else {
+            state.inviteMsg = `Đã thu hồi mã ${code}.`;
+            if (state.lastCreatedCode === code) state.lastCreatedCode = "";
+            await loadInviteCodes();
+          }
+        } catch {
+          state.inviteError = "Lỗi kết nối khi thu hồi mã.";
+        }
+        renderInviteCodesTab(main);
+      });
+    });
   }
 
   function renderSlidesTab(main) {
@@ -770,12 +984,16 @@
     e.preventDefault();
     const err = document.getElementById("gate-error");
     err.textContent = "";
-    const username = (document.getElementById("gate-username")?.value || "teacher").trim();
-    const password = document.getElementById("gate-pin").value.trim();
+    const username = (document.getElementById("gate-username")?.value || "").trim();
+    const password = (document.getElementById("gate-pin")?.value || "").trim();
+    if (!username || !password) {
+      err.textContent = "Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.";
+      return;
+    }
     const res = await fetch("/api/teacher/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password, pin: password }),
+      body: JSON.stringify({ username, password }),
     });
     const data = await res.json();
     if (!res.ok || !data.ok) {
@@ -786,8 +1004,11 @@
   });
 
   document.querySelectorAll(".tab-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       state.activeTab = btn.dataset.tab;
+      if (state.activeTab === "invite-codes") {
+        await loadInviteCodes();
+      }
       renderAll();
     });
   });
@@ -858,7 +1079,7 @@
 
   document.getElementById("btn-teacher-logout").addEventListener("click", async () => {
     await fetch("/api/teacher/logout", { method: "POST" });
-    window.location.href = "/";
+    window.location.href = "/home";
   });
 
   window.addEventListener("keydown", (e) => {

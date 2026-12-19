@@ -12,11 +12,11 @@ try {
 
 const data = require("./data");
 const practiceData = require("./public/js/practice-data");
+const mathData = require("./public/js/math-data");
 const dbStore = require("./data/db-store");
 
 const PORT = Number(process.env.PORT || 3000);
-const DEFAULT_TEACHER_USER = (process.env.DEFAULT_TEACHER_USER || "teacher").trim().toLowerCase();
-const TEACHER_PIN = process.env.TEACHER_PIN || "esmart2026";
+const CENTER_ADMIN_USER = (process.env.CENTER_ADMIN_USER || "admin_gv").trim().toLowerCase();
 const ROOM_CODE = process.env.ROOM_CODE || "ESMART-S1";
 const PUBLIC_DIR = path.join(__dirname, "public");
 
@@ -250,9 +250,24 @@ const server = http.createServer(async (req, res) => {
   const parsed = new URL(req.url, `http://${req.headers.host || "localhost"}`);
   const pathname = parsed.pathname;
 
-  // 1. Page routes
+  // 1. Page routes (Landing page at /home; / redirects to /home, NOT /student-login.html)
   if (req.method === "GET" && pathname === "/") {
+    const target = parsed.search ? `/home${parsed.search}` : "/home";
+    res.writeHead(302, { Location: target, "Cache-Control": "no-store" });
+    return res.end();
+  }
+  if (req.method === "GET" && (pathname === "/home" || pathname === "/index.html")) {
     return serveStatic(res, "index.html");
+  }
+  if (req.method === "GET" && pathname === "/home/student") {
+    const target = parsed.search ? `/student-login.html${parsed.search}` : "/student-login.html";
+    res.writeHead(302, { Location: target, "Cache-Control": "no-store" });
+    return res.end();
+  }
+  if (req.method === "GET" && pathname === "/home/teacher") {
+    const target = parsed.search ? `/teacher-login.html${parsed.search}` : "/teacher-login.html";
+    res.writeHead(302, { Location: target, "Cache-Control": "no-store" });
+    return res.end();
   }
   if (req.method === "GET" && pathname === "/teacher-login") {
     return serveStatic(res, "teacher-login.html");
@@ -268,6 +283,9 @@ const server = http.createServer(async (req, res) => {
   }
   if (req.method === "GET" && pathname === "/practice") {
     return serveStatic(res, "practice.html");
+  }
+  if (req.method === "GET" && pathname === "/math") {
+    return serveStatic(res, "math.html");
   }
 
   // 2. Healthcheck (AWS EC2 / Docker / ALB)
@@ -295,6 +313,44 @@ const server = http.createServer(async (req, res) => {
       totalWords: practiceData.VOCAB_ITEMS.length,
       items,
     });
+  }
+
+  // 3b. Elementary Math (Grades 1–5) APIs
+  if (req.method === "GET" && pathname === "/api/math/curriculum") {
+    const gradeParam = Number(parsed.searchParams.get("grade") || 0);
+    const unitParam = (parsed.searchParams.get("unit") || "").trim();
+    let units = mathData.UNITS;
+    if (unitParam) {
+      const u = mathData.getUnitById(unitParam);
+      units = u ? [u] : [];
+    } else if (gradeParam >= 1 && gradeParam <= 5) {
+      units = mathData.getUnitsByGrade(gradeParam);
+    }
+    return sendJson(res, 200, {
+      grades: mathData.GRADES,
+      totalUnits: mathData.UNITS.length,
+      totalQuestions: mathData.ALL_QUESTIONS.length,
+      units,
+    });
+  }
+
+  if (req.method === "GET" && pathname === "/api/math/progress") {
+    const st = await getAuthedStudent(req);
+    if (!st) return sendJson(res, 401, { ok: false, error: "Chưa đăng nhập học sinh" });
+    const out = await dbStore.getStudentMathProgress(st);
+    return sendJson(res, out.ok ? 200 : 400, out);
+  }
+
+  if (req.method === "POST" && pathname === "/api/math/record") {
+    const st = await getAuthedStudent(req);
+    if (!st) return sendJson(res, 401, { ok: false, error: "Chưa đăng nhập học sinh" });
+    try {
+      const body = await readJsonBody(req);
+      const out = await dbStore.recordStudentMathAttempt(st, body);
+      return sendJson(res, out.ok ? 200 : 400, out);
+    } catch {
+      return sendJson(res, 400, { ok: false, error: "Dữ liệu bài Toán không hợp lệ" });
+    }
   }
 
   if (req.method === "GET" && pathname === "/api/info") {
@@ -467,6 +523,44 @@ const server = http.createServer(async (req, res) => {
       roomCode: ROOM_CODE,
       state: teacher ? buildTeacherSyncPayload() : null,
     });
+  }
+
+  // Center Admin Invite Codes APIs (only role = center_admin)
+  if (req.method === "GET" && pathname === "/api/teacher/invite-codes") {
+    const teacher = await getAuthedTeacher(req);
+    if (!teacher) {
+      return sendJson(res, 401, { ok: false, error: "Unauthorized: Yêu cầu đăng nhập vai trò Giảng viên" });
+    }
+    const out = await dbStore.listCenterInviteCodes(teacher);
+    return sendJson(res, out.ok ? 200 : out.status || 403, out);
+  }
+
+  if (req.method === "POST" && pathname === "/api/teacher/invite-codes") {
+    const teacher = await getAuthedTeacher(req);
+    if (!teacher) {
+      return sendJson(res, 401, { ok: false, error: "Unauthorized: Yêu cầu đăng nhập vai trò Giảng viên" });
+    }
+    try {
+      const body = await readJsonBody(req);
+      const out = await dbStore.createCenterInviteCode(teacher, body);
+      return sendJson(res, out.ok ? 200 : out.status || 400, out);
+    } catch {
+      return sendJson(res, 400, { ok: false, error: "Dữ liệu tạo mã xác thực không hợp lệ" });
+    }
+  }
+
+  if (req.method === "POST" && pathname === "/api/teacher/invite-codes/revoke") {
+    const teacher = await getAuthedTeacher(req);
+    if (!teacher) {
+      return sendJson(res, 401, { ok: false, error: "Unauthorized: Yêu cầu đăng nhập vai trò Giảng viên" });
+    }
+    try {
+      const body = await readJsonBody(req);
+      const out = await dbStore.revokeCenterInviteCode(teacher, body.code);
+      return sendJson(res, out.ok ? 200 : out.status || 400, out);
+    } catch {
+      return sendJson(res, 400, { ok: false, error: "Dữ liệu thu hồi mã xác thực không hợp lệ" });
+    }
   }
 
   if (req.method === "GET" && pathname === "/api/teacher/curriculum") {
@@ -705,7 +799,7 @@ async function startServer() {
       console.log(`  LAN URL     : ${url}`);
     }
     console.log(`  Room Code   : ${ROOM_CODE}`);
-    console.log(`  Teacher Acc : ${DEFAULT_TEACHER_USER} / ${TEACHER_PIN}`);
+    console.log(`  Center Admin: ${CENTER_ADMIN_USER}`);
     console.log(`  Database    : ${dbInit.mode}${dbInit.connected ? " (MySQL Connected)" : " (Fallback JSON — cấu hình .env để nối MySQL)"}`);
     console.log("=================================================================");
   });

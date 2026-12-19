@@ -7,9 +7,11 @@
   const errEl = document.getElementById("tl-error");
   const dnWrap = document.getElementById("tl-displayname-wrap");
   const invWrap = document.getElementById("tl-invite-wrap");
+  const invInp = document.getElementById("tl-invite");
   const submitBtn = document.getElementById("tl-submit-btn");
   const userInp = document.getElementById("tl-username");
   const passInp = document.getElementById("tl-password");
+  const passHint = document.getElementById("tl-pass-hint");
 
   function setMode(nextMode) {
     mode = nextMode;
@@ -20,14 +22,17 @@
     const isReg = mode === "register";
     dnWrap.classList.toggle("hidden", !isReg);
     invWrap.classList.toggle("hidden", !isReg);
-    submitBtn.textContent = isReg ? "Tạo tài khoản & Vào lớp ➔" : "Đăng nhập Bảng điều khiển ➔";
+    passHint?.classList.toggle("hidden", !isReg);
     if (isReg) {
-      if (userInp.value === "teacher") userInp.value = "";
-      if (passInp.value === "esmart2026") passInp.value = "";
+      passInp.setAttribute("minlength", "12");
+      invInp.setAttribute("required", "required");
+      passInp.setAttribute("autocomplete", "new-password");
     } else {
-      if (!userInp.value) userInp.value = "teacher";
-      if (!passInp.value) passInp.value = "esmart2026";
+      passInp.removeAttribute("minlength");
+      invInp.removeAttribute("required");
+      passInp.setAttribute("autocomplete", "current-password");
     }
+    submitBtn.textContent = isReg ? "Tạo tài khoản & Vào lớp ➔" : "Đăng nhập Bảng điều khiển ➔";
   }
 
   document.querySelectorAll("[data-t-tab]").forEach((btn) => {
@@ -43,8 +48,9 @@
         const nameEl = document.getElementById("t-already-name");
         if (banner) banner.classList.remove("hidden");
         if (nameEl) {
+          const icon = res.teacher?.role === "center_admin" ? "👑" : "👩‍🏫";
           const label = res.teacher?.displayName || res.teacher?.username || "Giảng viên";
-          nameEl.textContent = `Đang đăng nhập: ${label} (${res.roomCode || "ESMART-S1"})`;
+          nameEl.textContent = `Đang đăng nhập: ${icon} ${label} (${res.roomCode || "ESMART-S1"})`;
         }
       }
     })
@@ -61,6 +67,30 @@
     const username = userInp.value.trim();
     const password = passInp.value.trim();
 
+    if (!username || !password) {
+      errEl.textContent = "Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.";
+      return;
+    }
+
+    if (mode === "register") {
+      const inviteCode = invInp.value.trim();
+      if (!inviteCode) {
+        errEl.textContent = "Vui lòng nhập mã xác thực trung tâm do Quản trị viên cấp.";
+        return;
+      }
+      if (
+        password.length < 12 ||
+        password.length > 128 ||
+        !/[A-Z]/.test(password) ||
+        !/[a-z]/.test(password) ||
+        !/[^A-Za-z0-9\s]/.test(password)
+      ) {
+        errEl.textContent =
+          "Mật khẩu phải có tối thiểu 12 ký tự, bao gồm chữ hoa, chữ thường và ít nhất 1 ký tự đặc biệt (ví dụ: !@#$%^&*).";
+        return;
+      }
+    }
+
     try {
       const endpoint = mode === "register" ? "/api/teacher/register" : "/api/teacher/login";
       const payload =
@@ -69,9 +99,9 @@
               username,
               password,
               displayName: document.getElementById("tl-displayname").value.trim(),
-              inviteCode: document.getElementById("tl-invite").value.trim(),
+              inviteCode: invInp.value.trim(),
             }
-          : { username, password, pin: password };
+          : { username, password };
 
       const res = await fetch(endpoint, {
         method: "POST",

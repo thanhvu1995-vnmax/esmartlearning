@@ -18,18 +18,18 @@
       </div>
       <form id="gate-login-form" class="form-stack">
         <div>
-          <label for="gate-username" class="field-label">Tên đăng nhập (mặc định: <code>teacher</code>)</label>
-          <input id="gate-username" type="text" class="text-input" value="teacher" required />
+          <label for="gate-username" class="field-label">Tên đăng nhập Giảng viên</label>
+          <input id="gate-username" type="text" class="text-input" placeholder="Nhập tên đăng nhập..." autocomplete="username" required />
         </div>
         <div>
-          <label for="gate-pin" class="field-label">Mật khẩu / Mã PIN (mặc định: <code>esmart2026</code>)</label>
-          <input id="gate-pin" type="password" class="text-input" value="esmart2026" required />
+          <label for="gate-pin" class="field-label">Mật khẩu</label>
+          <input id="gate-pin" type="password" class="text-input" placeholder="Nhập mật khẩu..." autocomplete="current-password" required />
         </div>
         <div id="gate-error" class="form-error" role="alert"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="submit" class="btn btn-primary" style="flex:1;">Mở Bảng điều khiển</button>
           <a href="/teacher-login.html" class="btn btn-outline">Trang đăng nhập</a>
-          <a href="/" class="btn btn-outline">Trang chủ</a>
+          <a href="/home" class="btn btn-outline">Trang chủ</a>
         </div>
       </form>
     </div>
@@ -82,7 +82,7 @@
             <span id="roster-hand-badge" class="hand-badge hidden">✋ 0</span>
           </button>
 
-          <a href="/" class="btn btn-outline btn-sm">Trang chủ</a>
+          <a href="/home" class="btn btn-outline btn-sm">Trang chủ</a>
           <button id="btn-teacher-logout" type="button" class="btn btn-outline btn-sm">Thoát</button>
         </div>
       </div>
@@ -95,10 +95,12 @@
           <button type="button" class="tab-btn" data-tab="plans">2. Giáo án 60 phút (24 bài)</button>
           <button type="button" class="tab-btn" data-tab="syllabus">3. Giáo trình Starter 1 (24 buổi)</button>
           <button type="button" class="tab-btn" data-tab="worksheets">4. Phiếu bài tập &amp; Rubric</button>
+          <button type="button" id="tab-btn-invite-codes" class="tab-btn hidden" data-tab="invite-codes">5. 🔐 Mã xác thực trung tâm</button>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <div id="copy-toast" style="font-size:12px;font-weight:700;color:var(--green);"></div>
-          <a href="/practice.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📝 Xem Bài tập HS ↗</a>
+          <a href="/practice.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📝 Bài tập Anh ↗</a>
+          <a href="/math.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">🔢 Bài tập Toán ↗</a>
         </div>
       </div>
     </nav>
@@ -124,6 +126,6 @@
 
   <script src="/js/svg-library.js?v=2"></script>
   <script src="/js/slide-renderer.js?v=2"></script>
-  <script src="/js/teacher.js?v=2"></script>
+  <script src="/js/teacher.js?v=3"></script>
 </body>
 </html>

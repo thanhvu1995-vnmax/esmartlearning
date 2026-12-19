@@ -11,9 +11,9 @@
 <body class="practice-page">
   <header class="site-top-nav">
     <div class="site-nav-inner">
-      <a href="/" class="site-nav-brand">🎓 ESmart-Learning</a>
+      <a href="/home" class="site-nav-brand">🎓 ESmart-Learning</a>
       <nav class="site-nav-links" aria-label="Điều hướng chính">
-        <a href="/" class="site-nav-link">🏫 Trang chủ</a>
+        <a href="/home" class="site-nav-link">🏫 Trang chủ</a>
         <a href="/teacher-login.html" class="site-nav-link is-active">👩‍🏫 Đăng nhập Giảng viên</a>
         <a href="/student-login.html" class="site-nav-link is-highlight">🎒 Đăng nhập Học sinh</a>
       </nav>
@@ -38,36 +38,37 @@
 
       <div class="auth-mode-tabs" role="tablist">
         <button type="button" data-t-tab="login" class="auth-tab-btn is-active">Đăng nhập</button>
-        <button type="button" data-t-tab="register" class="auth-tab-btn">Đăng ký Giảng viên</button>
+        <button type="button" data-t-tab="register" class="auth-tab-btn">Đăng ký bằng mã trung tâm</button>
       </div>
 
       <form id="teacher-login-form" class="form-stack" style="border-top:none;padding-top:0;">
         <div>
-          <label for="tl-username" class="field-label">Tên đăng nhập (mặc định: <code>teacher</code>)</label>
-          <input id="tl-username" type="text" class="text-input" value="teacher" autocomplete="username" required />
+          <label for="tl-username" class="field-label">Tên đăng nhập Giảng viên</label>
+          <input id="tl-username" type="text" class="text-input" placeholder="Nhập tên đăng nhập Giảng viên..." autocomplete="username" required />
         </div>
         <div id="tl-displayname-wrap" class="hidden">
           <label for="tl-displayname" class="field-label">Họ tên Giảng viên hiển thị</label>
           <input id="tl-displayname" type="text" class="text-input" placeholder="Ví dụ: Cô Lan Anh" maxlength="60" />
         </div>
         <div>
-          <label for="tl-password" class="field-label">Mật khẩu / Mã PIN (mặc định: <code>esmart2026</code>)</label>
-          <input id="tl-password" type="password" class="text-input" value="esmart2026" autocomplete="current-password" required />
+          <label for="tl-password" class="field-label">Mật khẩu</label>
+          <input id="tl-password" type="password" class="text-input" placeholder="Nhập mật khẩu..." autocomplete="current-password" required maxlength="128" />
+          <div id="tl-pass-hint" class="hidden" style="font-size:12px;color:var(--ink-muted);margin-top:4px;">Yêu cầu: tối thiểu 12 ký tự, gồm chữ hoa (A–Z), chữ thường (a–z) và ít nhất 1 ký tự đặc biệt (!@#$%^&amp;*...).</div>
         </div>
         <div id="tl-invite-wrap" class="hidden">
-          <label for="tl-invite" class="field-label">Mã xác thực trung tâm (mặc định: <code>esmart2026</code>)</label>
-          <input id="tl-invite" type="password" class="text-input" placeholder="Nhập mã xác thực..." />
+          <label for="tl-invite" class="field-label">Mã xác thực trung tâm</label>
+          <input id="tl-invite" type="text" class="text-input" placeholder="Nhập mã xác thực do trung tâm cấp (VD: ZEN-XXXX-XXXX)..." autocomplete="off" />
         </div>
         <div id="tl-error" class="form-error" role="alert"></div>
         <button id="tl-submit-btn" type="submit" class="btn btn-primary" style="min-height:44px;">Đăng nhập Bảng điều khiển ➔</button>
       </form>
 
       <div style="text-align:center;">
-        <a href="/" class="btn btn-outline btn-sm">⬅ Về trang chủ ESmart-Learning</a>
+        <a href="/home" class="btn btn-outline btn-sm">⬅ Về trang chủ ESmart-Learning</a>
       </div>
     </div>
   </main>
 
-  <script src="/js/teacher-login.js?v=1"></script>
+  <script src="/js/teacher-login.js?v=3"></script>
 </body>
 </html>

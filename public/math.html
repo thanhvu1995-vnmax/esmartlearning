@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Toán Tiểu Học (Lớp 1–5) · ESmart-Learning</title>
+  <meta name="description" content="Lộ trình bài tập Toán Tiểu học Lớp 1–5: trắc nghiệm 4 đáp án, điền công thức toán học và bài kiểm tra bấm giờ." />
+  <link rel="stylesheet" href="/css/styles.css?v=4" />
+  <link rel="stylesheet" href="/css/practice.css?v=3" />
+  <link rel="stylesheet" href="/css/math.css?v=2" />
+</head>
+<body class="practice-page math-page">
+  <!-- 1. AUTH GATE (if student is not logged in) -->
+  <div id="math-auth-screen" class="auth-screen hidden"></div>
+
+  <!-- 2. MAIN MATH HUB (ROADMAP / TESTS / STATS) -->
+  <div id="math-hub" class="hub-screen hidden">
+    <header class="hub-topbar">
+      <div class="hub-topbar-inner">
+        <div class="hub-brand-group">
+          <a href="/student-login.html" class="btn btn-outline btn-sm" title="Về Cổng Học sinh">🏠</a>
+          <div class="hub-user-badge">
+            <span id="math-user-avatar">🐯</span>
+            <div>
+              <div id="math-user-name" class="hub-user-name">Học sinh</div>
+              <div id="math-user-sub" class="hub-user-sub">Toán Tiểu học · Lớp 1–5</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Parallel Subject Switcher -->
+        <div class="subject-switcher" role="navigation" aria-label="Chuyển môn học">
+          <a href="/practice.html" class="subj-pill">🇬🇧 Tiếng Anh</a>
+          <a href="/math.html" class="subj-pill is-active">🔢 Toán 1–5</a>
+        </div>
+
+        <nav class="hub-desktop-tabs" aria-label="Menu Toán học">
+          <button type="button" data-math-tab="roadmap" class="hub-tab-btn is-active">🗺️ Lộ trình</button>
+          <button type="button" data-math-tab="tests" class="hub-tab-btn">📝 Kiểm tra</button>
+          <button type="button" data-math-tab="stats" class="hub-tab-btn">📊 Thành tích</button>
+        </nav>
+
+        <div class="hub-right-pills">
+          <span class="stat-pill stars" id="math-stars-pill">⭐ 0</span>
+          <button type="button" id="math-sound-btn" class="btn btn-outline btn-sm" aria-pressed="true" title="Bật/Tắt âm thanh">🔊</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="math-hub-main" class="hub-main"></main>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-bottom-nav" aria-label="Điều hướng Toán di động">
+      <button type="button" data-math-tab="roadmap" class="mobile-nav-btn is-active">
+        <span class="mnav-ico">🗺️</span>
+        <span>Lộ trình</span>
+      </button>
+      <button type="button" data-math-tab="tests" class="mobile-nav-btn">
+        <span class="mnav-ico">📝</span>
+        <span>Kiểm tra</span>
+      </button>
+      <button type="button" data-math-tab="stats" class="mobile-nav-btn">
+        <span class="mnav-ico">📊</span>
+        <span>Thành tích</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 3. FULLSCREEN DISTRACTION-FREE MATH EXERCISE & TEST POPUP -->
+  <div id="math-popup" class="study-popup-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="mp-title"></div>
+
+  <!-- Scripts -->
+  <script src="/js/math-packs/grade1.js?v=2"></script>
+  <script src="/js/math-packs/grade2.js?v=2"></script>
+  <script src="/js/math-packs/grade3.js?v=2"></script>
+  <script src="/js/math-packs/grade4.js?v=2"></script>
+  <script src="/js/math-packs/grade5.js?v=2"></script>
+  <script src="/js/math-visuals.js?v=1"></script>
+  <script src="/js/math-data.js?v=1"></script>
+  <script src="/js/practice-auth.js?v=3"></script>
+  <script src="/js/math.js?v=3"></script>
+</body>
+</html>

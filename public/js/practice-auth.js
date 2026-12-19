@@ -277,12 +277,30 @@
     }
   }
 
+  const STRONG_PIN_ERROR =
+    "Mật khẩu / mã PIN phải có tối thiểu 12 ký tự, bao gồm chữ hoa, chữ thường và ít nhất 1 ký tự đặc biệt (ví dụ: !@#$%^&*).";
+
+  function validateStrongPin(pin) {
+    const s = String(pin || "").trim();
+    if (s.length < 12 || s.length > 128) return { ok: false, error: STRONG_PIN_ERROR };
+    if (!/[A-Z]/.test(s) || !/[a-z]/.test(s) || !/[^A-Za-z0-9\s]/.test(s)) {
+      return { ok: false, error: STRONG_PIN_ERROR };
+    }
+    return { ok: true, value: s };
+  }
+
   async function register({ username, pin, displayName, avatar }) {
+    const pinCheck = validateStrongPin(pin);
+    if (!pinCheck.ok) {
+      return { ok: false, error: pinCheck.error };
+    }
+    const cleanPin = pinCheck.value;
+
     if (backendMode === "server") {
       try {
         const res = await apiFetch("/api/practice/auth/register", {
           method: "POST",
-          body: JSON.stringify({ username, pin, displayName, avatar }),
+          body: JSON.stringify({ username, pin: cleanPin, displayName, avatar }),
         });
         if (!res.ok || !res.data.ok) return { ok: false, error: res.data.error || "Đăng ký thất bại" };
         currentUser = res.data.user;
@@ -297,10 +315,6 @@
     const uname = normalizeUsername(username);
     if (uname.length < 3 || uname.length > 24) {
       return { ok: false, error: "Tên đăng nhập cần từ 3–24 ký tự (chữ, số, ., _, -)." };
-    }
-    const cleanPin = String(pin || "").trim();
-    if (cleanPin.length < 4) {
-      return { ok: false, error: "Mật khẩu / mã PIN cần tối thiểu 4 ký tự." };
     }
     if (storeObj.users[uname]) {
       return { ok: false, error: `Tài khoản '${uname}' đã tồn tại.` };
@@ -538,5 +552,6 @@
     getRecentUsers: () => cachedAccounts,
     getMode: () => backendMode,
     toDateKey,
+    validateStrongPin,
   };
 })(window);

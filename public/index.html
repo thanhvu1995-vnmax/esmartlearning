@@ -3,95 +3,290 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ESmart-Learning · Classroom &amp; Self-Practice Web App</title>
-  <meta name="description" content="ESmart-Learning: Ứng dụng giảng dạy tương tác trọn bộ 24 bài học (giáo án 60 phút, slide đồng bộ thời gian thực) và kho 1.000 từ vựng tự ôn luyện." />
+  <title>ESmart-Learning · Khóa học Online Tiếng Anh &amp; Toán cho Học sinh Tiểu học</title>
+  <meta name="description" content="ESmart-Learning: Khóa học online tương tác dành cho học sinh tiểu học gồm đội ngũ thầy cô đồng hành, lớp học trực tuyến đồng bộ, 1.000 từ vựng Tiếng Anh và 776 câu hỏi Toán Lớp 1–5." />
   <link rel="stylesheet" href="/css/styles.css?v=4" />
+  <link rel="stylesheet" href="/css/landing.css?v=2" />
 </head>
-<body>
-  <header class="site-top-nav">
-    <div class="site-nav-inner">
-      <a href="/" class="site-nav-brand">🎓 ESmart-Learning</a>
-      <nav class="site-nav-links" aria-label="Điều hướng chính">
-        <a href="/" class="site-nav-link is-active">🏫 Trang chủ</a>
-        <a href="/teacher-login.html" class="site-nav-link">👩‍🏫 Đăng nhập Giảng viên</a>
-        <a href="/student-login.html" class="site-nav-link is-highlight">🎒 Đăng nhập Học sinh</a>
+<body class="lp-body">
+  <!-- Sticky Navigation Bar (Student-only) -->
+  <header class="lp-nav">
+    <div class="lp-nav-inner">
+      <a href="/home" class="lp-brand">🎓 ESmart-Learning</a>
+      <nav class="lp-nav-mid" aria-label="Điều hướng giới thiệu">
+        <a href="#course-intro" class="lp-nav-anchor">Khóa học</a>
+        <a href="#teachers" class="lp-nav-anchor">Đội ngũ thầy cô</a>
+        <a href="#classroom" class="lp-nav-anchor">Lớp học</a>
+        <a href="#exams" class="lp-nav-anchor">Bài kiểm tra</a>
       </nav>
+      <div class="lp-nav-actions">
+        <a href="/home/student" class="btn btn-coral btn-sm">🎒 Đăng nhập Học sinh</a>
+      </div>
     </div>
   </header>
 
-  <main class="portal-wrap">
-    <header class="portal-header">
-      <div>
-        <span class="brand-eyebrow">ESmart-Learning · CLASSROOM &amp; HOMEWORK PLATFORM</span>
-        <h1 class="portal-h1">ESmart-Learning – English Starter 1</h1>
-        <p class="portal-sub">Trọn bộ 24 bài giảng &amp; giáo án 60 phút · Đồng bộ trực tiếp Giảng viên – Học sinh &amp; Kho 1.000 từ vựng tự luyện tại nhà</p>
+  <main>
+    <!-- Hero Section -->
+    <section class="lp-hero">
+      <div class="lp-container">
+        <div class="lp-hero-grid">
+          <div>
+            <span class="lp-eyebrow">✨ KHÓA HỌC ONLINE TƯƠNG TÁC · DÀNH CHO HỌC SINH 6–12 TUỔI</span>
+            <h1 class="lp-hero-title">
+              Học vui mỗi ngày cùng <span class="lp-hero-accent">Lớp học trực tuyến</span> &amp; bài kiểm tra thông minh
+            </h1>
+            <p class="lp-hero-desc">
+              <strong>ESmart-Learning</strong> giúp học sinh vừa vào lớp học trực tuyến sinh động cùng thầy cô, vừa tự ôn luyện <strong>1.000 từ vựng Tiếng Anh</strong> và chinh phục <strong>776 câu hỏi Toán Lớp 1–5</strong> có hình minh họa trực quan.
+            </p>
+            <div class="lp-cta-row">
+              <a href="/home/student" class="btn btn-coral">🎒 Đăng nhập Học sinh ➔</a>
+              <a href="#course-intro" class="btn btn-outline">✨ Khám phá khóa học</a>
+            </div>
+            <div class="lp-stats-strip">
+              <div class="lp-stat-box">
+                <div class="lp-stat-num">24</div>
+                <div class="lp-stat-label">Bài học trực tuyến 60'</div>
+              </div>
+              <div class="lp-stat-box">
+                <div class="lp-stat-num">1.000</div>
+                <div class="lp-stat-label">Từ vựng Tiếng Anh</div>
+              </div>
+              <div class="lp-stat-box">
+                <div class="lp-stat-num">776</div>
+                <div class="lp-stat-label">Câu hỏi Toán Lớp 1–5</div>
+              </div>
+              <div class="lp-stat-box">
+                <div class="lp-stat-num">28</div>
+                <div class="lp-stat-label">Đề kiểm tra bấm giờ</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="lp-showcase-card" aria-label="Xem nhanh tiện ích cho Học sinh">
+            <div class="lp-mock-top">
+              <span class="lp-mock-pill live">● LIVE · Học sinh tương tác trực tiếp</span>
+              <span class="lp-mock-pill room" id="portal-room-chip">Mã phòng: ESMART-S1</span>
+            </div>
+            <div class="lp-mock-tile-grid">
+              <div class="lp-mock-tile" style="background:var(--sky-soft);border-color:var(--sky);">
+                <strong>🏫 Vào lớp học trực tuyến</strong>
+                <span>Theo dõi slide đồng bộ cùng thầy cô, bấm giơ tay ✋ phát biểu &amp; tích sao đội thi.</span>
+              </div>
+              <div class="lp-mock-tile" style="background:var(--green-soft);border-color:var(--green);">
+                <strong>🇬🇧 Tự ôn Tiếng Anh</strong>
+                <span>10 chủ đề × 100 từ: Flashcard đố vui, điền từ &amp; biểu đồ số từ học mỗi ngày.</span>
+              </div>
+              <div class="lp-mock-tile" style="background:var(--yellow-soft);border-color:var(--yellow);">
+                <strong>🔢 Toán Tiểu học 1–5</strong>
+                <span>23 chặng với hình vẽ SVG sinh động, trắc nghiệm 4 đáp án &amp; điền công thức.</span>
+              </div>
+              <div class="lp-mock-tile" style="background:var(--coral-soft);border-color:var(--coral);">
+                <strong>📝 Kiểm tra &amp; Chấm điểm</strong>
+                <span>Tự động bấm giờ, chấm thang điểm 10, lưu lịch sử &amp; giải thích từng câu.</span>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
-      <div class="portal-meta-badges">
-        <span class="meta-chip">Tiểu học · Pre-A1</span>
-        <span class="meta-chip">24 buổi × 60 phút</span>
-        <span class="meta-chip">1.000 Từ vựng · MySQL</span>
-        <span class="meta-chip" id="portal-room-chip">Mã phòng: ESMART-S1</span>
-      </div>
-    </header>
-
-    <section class="portal-roles-grid" aria-label="Chọn cổng đăng nhập">
-      <!-- Portal 1: Dedicated Teacher Login -->
-      <article class="role-card">
-        <div>
-          <div class="role-card-head">
-            <span class="role-badge teacher">CỔNG 1 · GIẢNG VIÊN</span>
-          </div>
-          <h2 class="role-title">Đăng nhập Giảng viên</h2>
-          <p class="role-desc">Trang đăng nhập riêng dành cho thầy/cô để điều khiển trình chiếu 24 bài học, xem giáo án 60 phút và quản lý lớp học trực tuyến.</p>
-          <ul class="role-features" style="margin-top:12px;">
-            <li><strong>24 Giáo án chi tiết 60 phút</strong> (Hello!, Units 1–5, Practice &amp; Final Tests)</li>
-            <li><strong>215 Slide tương tác</strong> kèm Ghi chú Giảng viên &amp; Audio Scripts bảo mật</li>
-            <li><strong>Điều khiển đồng bộ Live / Freeze / Pause</strong> tới màn hình Học sinh</li>
-            <li><strong>Đồng hồ đếm ngược 60'</strong>, Bảng sao đội thi &amp; Nhận tín hiệu giơ tay</li>
-          </ul>
-        </div>
-
-        <div class="form-stack">
-          <div id="portal-teacher-status" style="font-size:12px;font-weight:700;color:var(--ink-muted);">
-            Tài khoản mặc định: <code>teacher</code> / <code>esmart2026</code>
-          </div>
-          <a id="btn-teacher-login-portal" href="/teacher-login.html" class="btn btn-primary" style="min-height:44px;">👩‍🏫 Mở trang Đăng nhập Giảng viên ➔</a>
-        </div>
-      </article>
-
-      <!-- Portal 2: Dedicated Student Login (Merged Classroom + Homework) -->
-      <article class="role-card">
-        <div>
-          <div class="role-card-head">
-            <span class="role-badge student">CỔNG 2 · HỌC SINH (LỚP HỌC &amp; BÀI TẬP)</span>
-          </div>
-          <h2 class="role-title">Đăng nhập Học sinh</h2>
-          <p class="role-desc">Trang đăng nhập riêng dành cho học sinh — gộp chung menu <strong>Vào lớp học ngay</strong> và <strong>Bài tập về nhà</strong> trong cùng một tài khoản.</p>
-          <ul class="role-features" style="margin-top:12px;">
-            <li><strong>🏫 Vào lớp học ngay:</strong> Đồng bộ slide theo thầy/cô &amp; nút <strong>Giơ tay ✋</strong></li>
-            <li><strong>📝 Bài tập về nhà (1.000 từ · 10 chủ đề):</strong> Flashcard câu hỏi đố &amp; Điền từ</li>
-            <li><strong>📱 Popup học tập tối giản:</strong> Tự động ẩn menu phụ khi học trên điện thoại</li>
-            <li><strong>📊 Biểu đồ &amp; Lịch sử học:</strong> Thống kê từ mới học &amp; học lại từng ngày</li>
-          </ul>
-        </div>
-
-        <div class="form-stack">
-          <div id="portal-student-status" style="font-size:12px;font-weight:700;color:var(--ink-muted);">
-            Tài khoản mẫu học sinh: <code>demo</code> / <code>1234</code>
-          </div>
-          <a id="btn-student-login-portal" href="/student-login.html" class="btn btn-coral" style="min-height:44px;">🎒 Mở trang Đăng nhập Học sinh ➔</a>
-        </div>
-      </article>
     </section>
 
-    <footer class="portal-footer-bar">
-      <div id="lan-info-text">Đang tải thông tin kết nối ESmart-Learning...</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a id="portal-download-zip" href="/api/download-zip" class="btn btn-outline btn-sm">⬇ Tải Project (.zip)</a>
+    <!-- Course Introduction: Teachers + Sample Lessons & Exams -->
+    <section id="course-intro" class="lp-section alt">
+      <div class="lp-container">
+        <div class="lp-section-head">
+          <h2 class="lp-section-title">Giới thiệu khóa học online ESmart-Learning</h2>
+          <p class="lp-section-sub">Lộ trình kết hợp học trực tiếp với thầy cô nhiệt tình và thực hành tương tác ngay tại nhà cho hai môn <strong>Tiếng Anh</strong> và <strong>Toán Tiểu học</strong>.</p>
+        </div>
+
+        <!-- Teachers Showcase -->
+        <div id="teachers" class="lp-teachers-grid" aria-label="Đội ngũ thầy cô đồng hành">
+          <article class="lp-teacher-card">
+            <div class="lp-teacher-avatar" style="border-color:var(--sky);background:var(--sky-soft);" aria-hidden="true">👩‍🏫</div>
+            <h3 class="lp-teacher-name">Cô Lan Anh</h3>
+            <span class="lp-teacher-role">Tiếng Anh Tiểu học · Pre-A1</span>
+            <p class="lp-teacher-bio">Hơn 8 năm giảng dạy tiếng Anh giao tiếp cho trẻ em. Chuyên phương pháp học qua hình ảnh, trò chơi flashcard và luyện phát âm tự nhiên.</p>
+          </article>
+
+          <article class="lp-teacher-card">
+            <div class="lp-teacher-avatar" style="border-color:var(--yellow);background:var(--yellow-soft);" aria-hidden="true">👨‍🏫</div>
+            <h3 class="lp-teacher-name">Thầy Minh Quân</h3>
+            <span class="lp-teacher-role">Toán Tư Duy · Lớp 1–5</span>
+            <p class="lp-teacher-bio">Hơn 7 năm đồng hành cùng học sinh tiểu học xây dựng nền tảng tư duy logic, biến các công thức toán học thành hình vẽ trực quan dễ nhớ.</p>
+          </article>
+
+          <article class="lp-teacher-card">
+            <div class="lp-teacher-avatar" style="border-color:var(--green);background:var(--green-soft);" aria-hidden="true">👩‍💻</div>
+            <h3 class="lp-teacher-name">Cô Bảo Ngọc</h3>
+            <span class="lp-teacher-role">Đồng hành &amp; Luyện đề</span>
+            <p class="lp-teacher-bio">6 năm kinh nghiệm hướng dẫn học sinh rèn kỹ năng tự học tại nhà, làm bài kiểm tra bấm giờ bình tĩnh và theo dõi tiến bộ qua biểu đồ hàng ngày.</p>
+          </article>
+        </div>
+
+        <!-- Sample Lessons & Exams (English & Math) -->
+        <div class="lp-curriculum-grid">
+          <!-- English Curriculum Sample -->
+          <article class="lp-curr-card english">
+            <div class="lp-curr-head">
+              <div class="lp-product-icon" style="background:var(--green-soft);border:2px solid var(--green);">🇬🇧</div>
+              <div>
+                <span class="role-badge practice">TIẾNG ANH · 24 BUỔI &amp; 1.000 TỪ VỰNG</span>
+                <h3>Bài học &amp; Kiểm tra Tiếng Anh</h3>
+              </div>
+            </div>
+            <ul class="lp-sample-list">
+              <li class="lp-sample-item"><strong>Hello! &amp; Unit 1–2 (Chào hỏi &amp; Trường học):</strong> Làm quen câu chào hỏi, đồ dùng học tập, màu sắc và trò chơi hỏi đáp cùng bạn bè.</li>
+              <li class="lp-sample-item"><strong>Unit 3–4 (Gia đình, Động vật &amp; Sinh hoạt):</strong> Mở rộng vốn từ gần gũi kèm hình minh họa sinh động và câu mẫu giao tiếp ngắn.</li>
+              <li class="lp-sample-item"><strong>Unit 5 &amp; Chủ đề mở rộng (Trang phục, Thời tiết, Giao thông...):</strong> 10 chủ đề × 100 từ giúp bé tự tin ôn tập mỗi ngày.</li>
+            </ul>
+            <div class="lp-exam-tags">
+              <span class="lp-exam-tag">🃏 Flashcard câu hỏi đố</span>
+              <span class="lp-exam-tag">✍️ Điền chữ &amp; điền từ vào câu</span>
+              <span class="lp-exam-tag">🔊 Nghe phát âm</span>
+              <span class="lp-exam-tag">📊 Biểu đồ học hàng ngày</span>
+            </div>
+          </article>
+
+          <!-- Math Curriculum Sample -->
+          <article class="lp-curr-card math">
+            <div class="lp-curr-head">
+              <div class="lp-product-icon" style="background:var(--yellow-soft);border:2px solid var(--yellow);">🔢</div>
+              <div>
+                <span class="role-badge teacher">TOÁN TIỂU HỌC · LỚP 1–5 (776 CÂU)</span>
+                <h3>Bài học &amp; Kiểm tra Toán</h3>
+              </div>
+            </div>
+            <ul class="lp-sample-list">
+              <li class="lp-sample-item"><strong>Lớp 1–2 (Khởi đầu vui nhộn):</strong> Đếm số bằng hình vẽ, cộng trừ có nhớ, bảng nhân chia 2 &amp; 5, xem giờ đồng hồ và đơn vị đo cơ bản.</li>
+              <li class="lp-sample-item"><strong>Lớp 3–4 (Vững chắc tư duy):</strong> Bảng nhân chia 3–9, thứ tự biểu thức, chu vi – diện tích, phân số và bài toán Tổng – Hiệu.</li>
+              <li class="lp-sample-item"><strong>Lớp 5 (Chinh phục nâng cao):</strong> Số thập phân, tỉ số phần trăm (%), tam giác – hình tròn – khối 3D và chuyển động đều.</li>
+            </ul>
+            <div class="lp-exam-tags">
+              <span class="lp-exam-tag">🎯 Trắc nghiệm 4 đáp án SVG</span>
+              <span class="lp-exam-tag">🧩 Điền công thức chạm thẻ số</span>
+              <span class="lp-exam-tag">⏱ Kiểm tra Chặng (10 câu / 10')</span>
+              <span class="lp-exam-tag">🏆 Đề Tổng hợp (15 câu / 15')</span>
+            </div>
+          </article>
+        </div>
       </div>
-    </footer>
+    </section>
+
+    <!-- Student Features Showcase -->
+    <section id="products" class="lp-section">
+      <div class="lp-container">
+        <div class="lp-section-head">
+          <h2 class="lp-section-title">Các tính năng nổi bật dành cho Học sinh</h2>
+          <p class="lp-section-sub">Thiết kế đơn giản, màu sắc thân thiện với trẻ 6–12 tuổi và hiển thị mượt mà trên điện thoại lẫn máy tính bảng.</p>
+        </div>
+
+        <div class="lp-products-grid">
+          <!-- Student Feature 1: Live Classroom -->
+          <article id="classroom" class="lp-product-card classroom">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="lp-product-icon" style="background:var(--sky-soft);border:2px solid var(--sky);">🏫</div>
+              <div>
+                <span class="role-badge teacher">HỌC TRỰC TIẾP CÙNG THẦY CÔ</span>
+                <h3 class="lp-product-title">Lớp Học Trực Tuyến</h3>
+              </div>
+            </div>
+            <p class="lp-product-desc">
+              Chỉ cần đăng nhập và nhấn <strong>Vào Lớp Học Ngay</strong> để theo dõi trực tiếp bài giảng cùng thầy cô và các bạn trong lớp.
+            </p>
+            <ul class="lp-feature-list">
+              <li><strong>Đồng bộ slide tức thời:</strong> màn hình học sinh tự động chuyển đúng nội dung thầy cô đang giảng.</li>
+              <li><strong>Tương tác giơ tay ✋:</strong> gửi tín hiệu phát biểu ngay khi em muốn trả lời câu hỏi.</li>
+              <li><strong>Đồng hồ học tập &amp; Bảng sao đội thi:</strong> thi đua hào hứng giữa đội Hổ 🐯 và đội Gấu Trúc 🐼.</li>
+              <li><strong>24 buổi học sinh động:</strong> đầy đủ hình ảnh, hội thoại mẫu và trò chơi củng cố cuối bài.</li>
+            </ul>
+            <div class="lp-card-actions">
+              <a href="/home/student" class="btn btn-primary">🏫 Vào Lớp Học Ngay ➔</a>
+            </div>
+          </article>
+
+          <!-- Student Feature 2: Self-Practice & Exams -->
+          <article id="exams" class="lp-product-card exams">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="lp-product-icon" style="background:var(--green-soft);border:2px solid var(--green);">📝</div>
+              <div>
+                <span class="role-badge practice">TỰ LUYỆN &amp; THI THỬ TẠI NHÀ</span>
+                <h3 class="lp-product-title">Bài Tập &amp; Kiểm Tra</h3>
+              </div>
+            </div>
+            <p class="lp-product-desc">
+              Kho bài tập song song <strong>Tiếng Anh</strong> và <strong>Toán Tiểu học (Lớp 1–5)</strong> giúp học sinh tự rèn luyện mỗi ngày và xem ngay điểm số.
+            </p>
+            <ul class="lp-feature-list">
+              <li><strong>Tiếng Anh (10 chủ đề · 1.000 từ):</strong> luyện Flashcard đố vui, điền chữ/câu và ôn lại các từ cần nhớ.</li>
+              <li><strong>Toán Lớp 1–5 (23 chặng · 776 câu):</strong> chọn 10 câu ngẫu nhiên, theo từng phần hoặc làm trọn bộ câu hỏi.</li>
+              <li><strong>28 Đề kiểm tra bấm giờ:</strong> tự động nộp bài khi hết giờ, chấm thang điểm 10 kèm giải thích chi tiết từng câu.</li>
+              <li><strong>Popup học tập tối giản:</strong> tự ẩn thanh điều hướng phụ khi học trên điện thoại để tập trung hơn.</li>
+            </ul>
+            <div class="lp-card-actions">
+              <a href="/home/student" class="btn btn-green">📝 Làm Bài Tập &amp; Kiểm Tra ➔</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Student Flow -->
+    <section class="lp-section alt">
+      <div class="lp-container">
+        <div class="lp-section-head">
+          <h2 class="lp-section-title">Bắt đầu học chỉ với 3 bước đơn giản</h2>
+          <p class="lp-section-sub">Một tài khoản học sinh duy nhất dùng cho cả lớp học trực tuyến và toàn bộ bài tập về nhà.</p>
+        </div>
+        <div class="lp-steps-grid">
+          <div class="lp-step-card">
+            <span class="lp-step-num">1</span>
+            <h3>Đăng nhập tài khoản học sinh</h3>
+            <p>Nhấn nút <strong>Đăng nhập Học sinh</strong> để vào cổng học tập cá nhân của em.</p>
+          </div>
+          <div class="lp-step-card">
+            <span class="lp-step-num">2</span>
+            <h3>Chọn lớp học hoặc môn ôn tập</h3>
+            <p>Tham gia phòng học trực tuyến cùng thầy cô hoặc chọn <strong>Tiếng Anh</strong> / <strong>Toán 1–5</strong>.</p>
+          </div>
+          <div class="lp-step-card">
+            <span class="lp-step-num">3</span>
+            <h3>Nhận sao thưởng &amp; xem tiến bộ</h3>
+            <p>Tích lũy sao thưởng mỗi ngày, xem lại lời giải chi tiết và theo dõi biểu đồ học tập.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single Student Login CTA Band -->
+    <section id="start-learning" class="lp-section">
+      <div class="lp-container">
+        <div class="lp-student-cta-band">
+          <div class="lp-student-cta-copy">
+            <span class="role-badge student" style="align-self:flex-start;">CỔNG HỌC SINH ESMART-LEARNING</span>
+            <h2>Sẵn sàng cùng em học vui mỗi ngày?</h2>
+            <p>Đăng nhập để <strong>Vào Lớp Học Ngay</strong> cùng thầy cô, chinh phục <strong>1.000 từ vựng Tiếng Anh</strong> và <strong>776 câu hỏi Toán Tiểu học Lớp 1–5</strong> kèm kiểm tra bấm giờ.</p>
+            <div id="portal-student-status" style="font-size:13px;font-weight:700;color:var(--ink-muted);">Một tài khoản lưu trọn sao thưởng, điểm kiểm tra &amp; lịch sử học tập.</div>
+          </div>
+          <div class="lp-student-cta-action">
+            <a id="btn-student-login-portal" href="/home/student" class="btn btn-coral" style="min-height:48px;padding:12px 24px;font-size:15px;">🎒 Đăng nhập Học sinh ➔</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <script src="/js/portal.js?v=2"></script>
+  <footer class="lp-footer">
+    <div class="lp-container lp-footer-inner">
+      <div>
+        <strong>🎓 ESmart-Learning</strong> · <span id="lan-info-text">Khóa học online Tiếng Anh &amp; Toán Tiểu học</span>
+      </div>
+      <div class="lp-footer-links">
+        <a href="/home">Trang chủ</a>
+        <a href="#course-intro">Khóa học</a>
+        <a href="/home/student">Đăng nhập Học sinh</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/portal.js?v=4"></script>
 </body>
 </html>

@@ -66,8 +66,14 @@
                   : ""
               }
               <div>
-                <label for="sp-pin" class="field-label">Mã PIN / Mật khẩu${!isReg ? " (Demo: <code>1234</code>)" : ""}</label>
-                <input id="sp-pin" type="password" class="text-input" value="${!isReg ? "1234" : ""}" placeholder="Nhập mã PIN..." required minlength="4" maxlength="20" />
+                ${
+                  isReg
+                    ? `<label for="sp-pin" class="field-label">Mã PIN / Mật khẩu (tối thiểu 12 ký tự)</label>
+                       <input id="sp-pin" type="password" class="text-input" value="" placeholder="Tối thiểu 12 ký tự (Chữ hoa, thường &amp; ký tự đặc biệt)..." required minlength="12" maxlength="128" />
+                       <div style="font-size:12px;color:var(--ink-muted);margin-top:4px;">Yêu cầu: tối thiểu 12 ký tự, gồm chữ hoa (A–Z), chữ thường (a–z) và ít nhất 1 ký tự đặc biệt (!@#$%^&amp;*...).</div>`
+                    : `<label for="sp-pin" class="field-label">Mã PIN / Mật khẩu (Demo: <code>1234</code>)</label>
+                       <input id="sp-pin" type="password" class="text-input" value="1234" placeholder="Nhập mã PIN / mật khẩu..." required maxlength="128" />`
+                }
               </div>
               <div class="form-error" role="alert">${esc(state.authError)}</div>
               <button type="submit" class="btn btn-coral" style="min-height:44px;">${isReg ? "Đăng ký &amp; Mở Cổng Học sinh ➔" : "Đăng nhập Học sinh ➔"}</button>
@@ -86,10 +92,6 @@
                   </div>`
                 : ""
             }
-
-            <div style="text-align:center;">
-              <a href="/" class="btn btn-outline btn-sm">⬅ Về trang chủ ESmart-Learning</a>
-            </div>
           </div>
         </div>
       `;
@@ -125,7 +127,7 @@
           </div>
         </header>
 
-        <section class="portal-roles-grid" aria-label="Menu chức năng Học sinh">
+        <section class="portal-roles-grid cols-3" aria-label="Menu chức năng Học sinh">
           <!-- Merged Menu 1: Vào lớp học ngay -->
           <article class="role-card">
             <div>
@@ -151,13 +153,13 @@
             </form>
           </article>
 
-          <!-- Merged Menu 2: Bài tập về nhà -->
+          <!-- Merged Menu 2: Bài Tập Tiếng Anh -->
           <article class="role-card">
             <div>
               <div class="role-card-head">
                 <span class="role-badge practice">TỰ ÔN TẠI NHÀ · 1.000 TỪ VỰNG</span>
               </div>
-              <h2 class="role-title">📝 Bài Tập Về Nhà</h2>
+              <h2 class="role-title">🇬🇧 Bài Tập Tiếng Anh</h2>
               <p class="role-desc">Kho 10 chủ đề từ vựng (Sức khỏe, Âm nhạc, Giáo dục, Phim ảnh, Thể thao, Con người, Nghề nghiệp, Thời trang, Giao thông, Thời tiết).</p>
               <ul class="role-features" style="margin-top:12px;">
                 <li>Đã học tích lũy: <strong>${totalLearned} / 1.000 từ</strong></li>
@@ -174,7 +176,31 @@
                 <a href="/practice.html" class="topic-quick-chip">📚 10 Chủ đề (1.000 từ)</a>
                 <a href="/practice.html?tab=stats" class="topic-quick-chip">📊 Biểu đồ &amp; Lịch sử</a>
               </div>
-              <a href="/practice.html" class="btn btn-green" style="min-height:44px;">Mở Bài Tập Về Nhà ➔</a>
+              <a href="/practice.html" class="btn btn-green" style="min-height:44px;">Mở Bài Tập Tiếng Anh ➔</a>
+            </div>
+          </article>
+
+          <!-- Merged Menu 3: Bài Tập Toán (Lớp 1–5) -->
+          <article class="role-card">
+            <div>
+              <div class="role-card-head">
+                <span class="role-badge teacher">TOÁN TIỂU HỌC · LỚP 1–5</span>
+              </div>
+              <h2 class="role-title">🔢 Bài Tập Toán (Lớp 1–5)</h2>
+              <p class="role-desc">23 chặng · 776 câu hỏi Toán Tiểu học dành cho trẻ 6–12 tuổi: minh họa SVG trực quan &amp; tương tác vui.</p>
+              <ul class="role-features" style="margin-top:12px;">
+                <li><strong>🎯 Trắc nghiệm 4 đáp án</strong> có hình minh họa &amp; giải thích</li>
+                <li><strong>🧩 Điền công thức toán học</strong> chạm thẻ số dễ thao tác</li>
+                <li><strong>📝 Kiểm tra bấm giờ</strong> (Chặng 10 câu · Tổng hợp 15 câu)</li>
+              </ul>
+            </div>
+
+            <div class="form-stack">
+              <div class="topic-quick-chips">
+                <a href="/math.html" class="topic-quick-chip">🗺️ Lộ trình Lớp 1–5</a>
+                <a href="/math.html?tab=tests" class="topic-quick-chip">📝 Kiểm tra Toán</a>
+              </div>
+              <a href="/math.html" class="btn btn-primary" style="min-height:44px;">Mở Bài Tập Toán ➔</a>
             </div>
           </article>
         </section>

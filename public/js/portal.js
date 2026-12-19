@@ -8,31 +8,8 @@
       if (chip) chip.textContent = `Mã phòng: ${info.roomCode || "ESMART-S1"}`;
       const lanEl = document.getElementById("lan-info-text");
       if (lanEl) {
-        const lanStr =
-          info.lanUrls && info.lanUrls.length
-            ? `Địa chỉ LAN cùng Wi-Fi: ${info.lanUrls.join(" · ")}`
-            : "ESmart-Learning đang chạy cục bộ";
         const dbStr = info.db?.connected ? "MySQL đã kết nối" : "Chế độ cục bộ";
-        lanEl.textContent = `${lanStr} · ${info.totalLessons} bài học (${info.defaultLessonMinutes} phút/bài) · ${dbStr}`;
-      }
-      const dlBtn = document.getElementById("portal-download-zip");
-      if (dlBtn && !info.zipAvailable) {
-        dlBtn.classList.add("hidden");
-      }
-    })
-    .catch(() => {});
-
-  fetch("/api/teacher/me")
-    .then((r) => r.json())
-    .then((res) => {
-      if (res.authenticated) {
-        const st = document.getElementById("portal-teacher-status");
-        const btn = document.getElementById("btn-teacher-login-portal");
-        if (st) st.textContent = `Đã đăng nhập: ${res.teacher?.displayName || res.teacher?.username || "Giảng viên"}`;
-        if (btn) {
-          btn.textContent = "Vào Bảng điều khiển Giảng viên ➔";
-          btn.href = "/teacher";
-        }
+        lanEl.textContent = `${info.totalLessons || 24} bài học (${info.defaultLessonMinutes || 60} phút/bài) · ${dbStr}`;
       }
     })
     .catch(() => {});

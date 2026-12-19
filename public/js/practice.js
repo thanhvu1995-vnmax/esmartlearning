@@ -337,8 +337,14 @@
               : ""
           }
           <div>
-            <label for="auth-pin" class="field-label">Mã PIN / Mật khẩu (tối thiểu 4 ký tự${!isReg ? " · Demo: <code>1234</code>" : ""})</label>
-            <input id="auth-pin" type="password" class="text-input" value="${!isReg ? "1234" : ""}" placeholder="Nhập mã PIN..." required minlength="4" maxlength="20" />
+            ${
+              isReg
+                ? `<label for="auth-pin" class="field-label">Mã PIN / Mật khẩu (tối thiểu 12 ký tự)</label>
+                   <input id="auth-pin" type="password" class="text-input" value="" placeholder="Tối thiểu 12 ký tự (Chữ hoa, thường &amp; ký tự đặc biệt)..." required minlength="12" maxlength="128" />
+                   <div style="font-size:12px;color:var(--ink-muted);margin-top:4px;">Yêu cầu: tối thiểu 12 ký tự, gồm chữ hoa (A–Z), chữ thường (a–z) và ít nhất 1 ký tự đặc biệt (!@#$%^&amp;*...).</div>`
+                : `<label for="auth-pin" class="field-label">Mã PIN / Mật khẩu (Demo: <code>1234</code>)</label>
+                   <input id="auth-pin" type="password" class="text-input" value="1234" placeholder="Nhập mã PIN / mật khẩu..." required maxlength="128" />`
+            }
           </div>
           <div class="form-error" role="alert">${esc(state.authError)}</div>
           <button type="submit" class="btn btn-primary" style="min-height:44px;">${isReg ? "Đăng ký &amp; Bắt đầu học ➔" : "Đăng nhập ngay ➔"}</button>

@@ -20,6 +20,18 @@ function offsetDateKey(daysAgo) {
   return toDateKey(d);
 }
 
+const STRONG_SECRET_ERROR =
+  "Mật khẩu / mã PIN phải có tối thiểu 12 ký tự, bao gồm chữ hoa, chữ thường và ít nhất 1 ký tự đặc biệt (ví dụ: !@#$%^&*).";
+
+function validateStrongSecret(secret) {
+  const s = String(secret || "").trim();
+  if (s.length < 12 || s.length > 128) return { ok: false, error: STRONG_SECRET_ERROR };
+  if (!/[A-Z]/.test(s) || !/[a-z]/.test(s) || !/[^A-Za-z0-9\s]/.test(s)) {
+    return { ok: false, error: STRONG_SECRET_ERROR };
+  }
+  return { ok: true, value: s };
+}
+
 function hashPin(pin, salt = crypto.randomBytes(16).toString("hex")) {
   const hash = crypto.scryptSync(String(pin), salt, 32).toString("hex");
   return { salt, hash };
@@ -285,10 +297,11 @@ function register({ username, pin, displayName, avatar }) {
   if (uname.length < 3 || uname.length > 24) {
     return { ok: false, error: "Tên đăng nhập cần từ 3–24 ký tự (chữ, số, ., _, -)." };
   }
-  const cleanPin = String(pin || "").trim();
-  if (cleanPin.length < 4 || cleanPin.length > 20) {
-    return { ok: false, error: "Mật khẩu / mã PIN cần tối thiểu 4 ký tự." };
+  const pinCheck = validateStrongSecret(pin);
+  if (!pinCheck.ok) {
+    return { ok: false, error: pinCheck.error };
   }
+  const cleanPin = pinCheck.value;
   if (store.users[uname]) {
     return { ok: false, error: `Tài khoản '${uname}' đã tồn tại. Hãy chọn tên khác hoặc đăng nhập.` };
   }
@@ -501,5 +514,6 @@ module.exports = {
   recordWordEvent,
   updateProfile,
   resetProgress,
+  validateStrongSecret,
   STORE_PATH,
 };
