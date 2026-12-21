@@ -110,6 +110,9 @@ Khi EC2 có nhiều repo GitHub private, nên tạo một cặp SSH key riêng c
    EOF
    chmod 600 ~/.ssh/config
    ```
+   
+   CHạy bash: printf '\nHost github-esmartlearning\n  HostName github.com\n  User git\n  IdentityFile ~/.ssh/id_ed25519_esmartlearning\n  IdentitiesOnly yes\n' >> ~/.ssh/config && chmod 600 ~/.ssh/config
+   
 4. Kiểm tra kết nối:
    ```bash
    ssh -T github-esmartlearning
@@ -182,7 +185,9 @@ networks:
 ### Bước 3: Clone mã nguồn & Cấu hình `.env` Production
 ```bash
 cd ~
-git clone git@github-esmartlearning:<GITHUB_USERNAME>/esmartlearning.git ~/esmartlearning
+git clone git@github.com:thanhvu1995-vnmax/esmartlearning.git ~/esmartlearning
+
+git clone git@github-esmartlearning:thanhvu1995-vnmax/esmartlearning.git ~/esmartlearning
 cd ~/esmartlearning
 
 cp .env.example .env

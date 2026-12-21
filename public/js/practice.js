@@ -309,7 +309,7 @@
         <div class="auth-header">
           <span class="role-badge practice">🎓 ESmart-Learning · BÀI TẬP VỀ NHÀ</span>
           <h1 class="auth-title">Đăng nhập Học sinh</h1>
-          <p class="auth-sub">Lưu lịch sử học 1.000 từ vựng (10 chủ đề) &amp; xem biểu đồ từ mới học / học lại mỗi ngày.</p>
+          <p class="auth-sub">Lưu lịch sử học ${DATA.VOCAB_ITEMS.length.toLocaleString("vi-VN")} từ vựng (${DATA.TOPICS.length} chủ đề) &amp; xem biểu đồ từ mới học / học lại mỗi ngày.</p>
         </div>
 
         <div class="auth-mode-tabs" role="tablist">
@@ -418,18 +418,21 @@
       const totalLearned = state.user.stats?.totalLearned || 0;
       const reviewQueue = state.user.stats?.reviewQueueCount || 0;
 
+      const totalWordsLabel = DATA.VOCAB_ITEMS.length.toLocaleString("vi-VN");
+      const totalTopicsCount = DATA.TOPICS.length;
+
       main.innerHTML = `
         <section class="hub-hero-bar">
           <div>
-            <h1 class="hub-hero-title">10 Chủ Đề Từ Vựng Tiếng Anh (1.000 Từ)</h1>
-            <p class="hub-hero-sub">Đã học: <strong>${totalLearned}/1.000 từ</strong> · Cần ôn lại: <strong>${reviewQueue} từ</strong> · Bấm vào chủ đề để mở màn hình học tập tối giản.</p>
+            <h1 class="hub-hero-title">${totalTopicsCount} Chủ Đề Từ Vựng Tiếng Anh (${totalWordsLabel} Từ)</h1>
+            <p class="hub-hero-sub">Đã học: <strong>${totalLearned}/${totalWordsLabel} từ</strong> · Cần ôn lại: <strong>${reviewQueue} từ</strong> · Bấm vào chủ đề để mở màn hình học tập tối giản.</p>
           </div>
           <div class="hub-search-row">
-            <input id="hub-topic-search" type="search" class="hub-search-input" value="${esc(state.searchQuery)}" placeholder="Tìm chủ đề hoặc từ vựng (vd: doctor, guitar)..." />
+            <input id="hub-topic-search" type="search" class="hub-search-input" value="${esc(state.searchQuery)}" placeholder="Tìm chủ đề hoặc từ vựng (vd: doctor, guitar, algorithm, volcano)..." />
           </div>
         </section>
 
-        <section class="topics-grid" aria-label="Danh sách 10 chủ đề từ vựng">
+        <section class="topics-grid" aria-label="Danh sách ${totalTopicsCount} chủ đề từ vựng">
           ${filteredTopics
             .map((tp) => {
               const items = DATA.getItemsByTopic(tp.id);
@@ -450,7 +453,7 @@
                     <div class="topic-progress-bar">
                       <div class="topic-progress-fill" style="width:${pct}%;background:${esc(tp.accent)}"></div>
                     </div>
-                    <span>${learnedCount}/100 · 🔁 ${revCount}</span>
+                    <span>${learnedCount}/${items.length} · 🔁 ${revCount}</span>
                   </div>
                   <div class="hub-topic-actions">
                     <button type="button" data-act="open-topic" data-topic="${esc(tp.id)}" data-mode="flip" class="btn btn-primary btn-sm">🃏 Flashcard</button>

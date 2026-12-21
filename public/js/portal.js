@@ -25,4 +25,40 @@
       }
     })
     .catch(() => {});
+
+  // Interactive Games Dropdown Menu
+  const gamesBtn = document.getElementById("lp-games-menu-btn");
+  const gamesPanel = document.getElementById("lp-games-menu-panel");
+  const gamesWrap = gamesBtn ? gamesBtn.closest(".lp-games-dropdown") : null;
+
+  if (gamesBtn && gamesPanel && gamesWrap) {
+    const closeGamesMenu = () => {
+      gamesPanel.classList.add("hidden");
+      gamesBtn.setAttribute("aria-expanded", "false");
+    };
+
+    gamesBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = gamesPanel.classList.contains("hidden");
+      if (willOpen) {
+        gamesPanel.classList.remove("hidden");
+        gamesBtn.setAttribute("aria-expanded", "true");
+      } else {
+        closeGamesMenu();
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!gamesWrap.contains(e.target)) {
+        closeGamesMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !gamesPanel.classList.contains("hidden")) {
+        closeGamesMenu();
+        gamesBtn.focus();
+      }
+    });
+  }
 })();

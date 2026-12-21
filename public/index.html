@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ESmart-Learning · Khóa học Online Tiếng Anh &amp; Toán cho Học sinh Tiểu học</title>
-  <meta name="description" content="ESmart-Learning: Khóa học online tương tác dành cho học sinh tiểu học gồm đội ngũ thầy cô đồng hành, lớp học trực tuyến đồng bộ, 1.000 từ vựng Tiếng Anh và 776 câu hỏi Toán Lớp 1–5." />
+  <meta name="description" content="ESmart-Learning: Khóa học online tương tác dành cho học sinh tiểu học gồm đội ngũ thầy cô đồng hành, lớp học trực tuyến đồng bộ, 2.000 từ vựng Tiếng Anh (20 chủ đề) và 776 câu hỏi Toán Lớp 1–5." />
   <link rel="stylesheet" href="/css/styles.css?v=4" />
-  <link rel="stylesheet" href="/css/landing.css?v=2" />
+  <link rel="stylesheet" href="/css/landing.css?v=3" />
 </head>
 <body class="lp-body">
   <!-- Sticky Navigation Bar (Student-only) -->
@@ -18,8 +18,88 @@
         <a href="#teachers" class="lp-nav-anchor">Đội ngũ thầy cô</a>
         <a href="#classroom" class="lp-nav-anchor">Lớp học</a>
         <a href="#exams" class="lp-nav-anchor">Bài kiểm tra</a>
+        <a href="#interactive-games" class="lp-nav-anchor">Trò chơi</a>
       </nav>
       <div class="lp-nav-actions">
+        <div class="lp-games-dropdown">
+          <button
+            type="button"
+            id="lp-games-menu-btn"
+            class="btn btn-outline btn-sm lp-games-trigger"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="lp-games-menu-panel"
+          >
+            🎮 Trò chơi <span class="lp-caret" aria-hidden="true">▾</span>
+          </button>
+          <div
+            id="lp-games-menu-panel"
+            class="lp-games-panel hidden"
+            role="menu"
+            aria-label="Menu trò chơi tương tác"
+          >
+            <a href="/games" class="lp-games-item lp-games-item-all" role="menuitem">
+              <span class="lp-games-item-icon" aria-hidden="true">🎉</span>
+              <span class="lp-games-item-text">
+                <strong>Trung tâm Trò chơi ChibiParty!</strong>
+                <small>Xem tất cả 7 mini-game tương tác</small>
+              </span>
+            </a>
+
+            <div class="lp-games-group-label">Giải đố phòng đồng bộ</div>
+            <a href="/games?game=kahoot" class="lp-games-item" role="menuitem">
+              <span class="lp-games-item-icon" aria-hidden="true">⚡</span>
+              <span class="lp-games-item-text">
+                <strong>Đố Vui Tốc Độ (Kahoot)</strong>
+                <small>Phòng nhiều slot · tính điểm tốc độ</small>
+              </span>
+            </a>
+            <a href="/games?game=blitz" class="lp-games-item" role="menuitem">
+              <span class="lp-games-item-icon" aria-hidden="true">🏃</span>
+              <span class="lp-games-item-text">
+                <strong>Nhanh Như Chớp (Đúng / Sai)</strong>
+                <small>Phản xạ Đúng / Sai đồng bộ cả nhóm</small>
+              </span>
+            </a>
+            <a href="/games?game=memory" class="lp-games-item" role="menuitem">
+              <span class="lp-games-item-icon" aria-hidden="true">🃏</span>
+              <span class="lp-games-item-text">
+                <strong>Lật Thẻ Trí Nhớ (7×7)</strong>
+                <small>Lật cặp thẻ ghép từ Tiếng Anh &amp; nghĩa Việt</small>
+              </span>
+            </a>
+
+            <div class="lp-games-group-label">Mini-game chọn Random 2D</div>
+            <a href="/games?game=fishing" class="lp-games-item" role="menuitem">
+              <span class="lp-games-item-icon" aria-hidden="true">🎣</span>
+              <span class="lp-games-item-text">
+                <strong>Câu Cá (Gone Fishing)</strong>
+                <small>Tung cần câu chọn ngẫu nhiên cực vui</small>
+              </span>
+            </a>
+            <a href="/games?game=ufo" class="lp-games-item" role="menuitem">
+              <span class="lp-games-item-icon" aria-hidden="true">🛸</span>
+              <span class="lp-games-item-text">
+                <strong>Đĩa Bay Bắt Người</strong>
+                <small>UFO quét tia hút ngẫu nhiên Chibi</small>
+              </span>
+            </a>
+            <a href="/games?game=duck" class="lp-games-item" role="menuitem">
+              <span class="lp-games-item-icon" aria-hidden="true">🦆</span>
+              <span class="lp-games-item-text">
+                <strong>Đua Vịt Chibi</strong>
+                <small>Đua vịt cao su kịch tính đến đích</small>
+              </span>
+            </a>
+            <a href="/games?game=claw" class="lp-games-item" role="menuitem">
+              <span class="lp-games-item-icon" aria-hidden="true">🕹️</span>
+              <span class="lp-games-item-text">
+                <strong>Máy Gắp Thú Chibi</strong>
+                <small>Thả cần gắp arcade chọn bạn may mắn</small>
+              </span>
+            </a>
+          </div>
+        </div>
         <a href="/home/student" class="btn btn-coral btn-sm">🎒 Đăng nhập Học sinh</a>
       </div>
     </div>
@@ -36,10 +116,11 @@
               Học vui mỗi ngày cùng <span class="lp-hero-accent">Lớp học trực tuyến</span> &amp; bài kiểm tra thông minh
             </h1>
             <p class="lp-hero-desc">
-              <strong>ESmart-Learning</strong> giúp học sinh vừa vào lớp học trực tuyến sinh động cùng thầy cô, vừa tự ôn luyện <strong>1.000 từ vựng Tiếng Anh</strong> và chinh phục <strong>776 câu hỏi Toán Lớp 1–5</strong> có hình minh họa trực quan.
+              <strong>ESmart-Learning</strong> giúp học sinh vừa vào lớp học trực tuyến sinh động cùng thầy cô, vừa tự ôn luyện <strong>2.000 từ vựng Tiếng Anh</strong> và chinh phục <strong>776 câu hỏi Toán Lớp 1–5</strong> có hình minh họa trực quan.
             </p>
             <div class="lp-cta-row">
               <a href="/home/student" class="btn btn-coral">🎒 Đăng nhập Học sinh ➔</a>
+              <a href="/games" class="btn btn-outline">🎮 Trò chơi tương tác</a>
               <a href="#course-intro" class="btn btn-outline">✨ Khám phá khóa học</a>
             </div>
             <div class="lp-stats-strip">
@@ -48,7 +129,7 @@
                 <div class="lp-stat-label">Bài học trực tuyến 60'</div>
               </div>
               <div class="lp-stat-box">
-                <div class="lp-stat-num">1.000</div>
+                <div class="lp-stat-num">2.000</div>
                 <div class="lp-stat-label">Từ vựng Tiếng Anh</div>
               </div>
               <div class="lp-stat-box">
@@ -74,7 +155,7 @@
               </div>
               <div class="lp-mock-tile" style="background:var(--green-soft);border-color:var(--green);">
                 <strong>🇬🇧 Tự ôn Tiếng Anh</strong>
-                <span>10 chủ đề × 100 từ: Flashcard đố vui, điền từ &amp; biểu đồ số từ học mỗi ngày.</span>
+                <span>20 chủ đề × 100 từ: Flashcard đố vui, điền từ &amp; biểu đồ số từ học mỗi ngày.</span>
               </div>
               <div class="lp-mock-tile" style="background:var(--yellow-soft);border-color:var(--yellow);">
                 <strong>🔢 Toán Tiểu học 1–5</strong>
@@ -129,14 +210,14 @@
             <div class="lp-curr-head">
               <div class="lp-product-icon" style="background:var(--green-soft);border:2px solid var(--green);">🇬🇧</div>
               <div>
-                <span class="role-badge practice">TIẾNG ANH · 24 BUỔI &amp; 1.000 TỪ VỰNG</span>
+                <span class="role-badge practice">TIẾNG ANH · 24 BUỔI &amp; 2.000 TỪ VỰNG</span>
                 <h3>Bài học &amp; Kiểm tra Tiếng Anh</h3>
               </div>
             </div>
             <ul class="lp-sample-list">
               <li class="lp-sample-item"><strong>Hello! &amp; Unit 1–2 (Chào hỏi &amp; Trường học):</strong> Làm quen câu chào hỏi, đồ dùng học tập, màu sắc và trò chơi hỏi đáp cùng bạn bè.</li>
               <li class="lp-sample-item"><strong>Unit 3–4 (Gia đình, Động vật &amp; Sinh hoạt):</strong> Mở rộng vốn từ gần gũi kèm hình minh họa sinh động và câu mẫu giao tiếp ngắn.</li>
-              <li class="lp-sample-item"><strong>Unit 5 &amp; Chủ đề mở rộng (Trang phục, Thời tiết, Giao thông...):</strong> 10 chủ đề × 100 từ giúp bé tự tin ôn tập mỗi ngày.</li>
+              <li class="lp-sample-item"><strong>Unit 5 &amp; 20 chủ đề mở rộng:</strong> Văn hóa &amp; Xã hội, Địa lý, Sinh học, Công nghệ thông tin, Ẩm thực, Môi trường, Vũ trụ, Lịch sử, Kinh doanh, Nghệ thuật...</li>
             </ul>
             <div class="lp-exam-tags">
               <span class="lp-exam-tag">🃏 Flashcard câu hỏi đố</span>
@@ -216,7 +297,7 @@
               Kho bài tập song song <strong>Tiếng Anh</strong> và <strong>Toán Tiểu học (Lớp 1–5)</strong> giúp học sinh tự rèn luyện mỗi ngày và xem ngay điểm số.
             </p>
             <ul class="lp-feature-list">
-              <li><strong>Tiếng Anh (10 chủ đề · 1.000 từ):</strong> luyện Flashcard đố vui, điền chữ/câu và ôn lại các từ cần nhớ.</li>
+              <li><strong>Tiếng Anh (20 chủ đề · 2.000 từ):</strong> luyện Flashcard đố vui, điền chữ/câu và ôn lại các từ cần nhớ.</li>
               <li><strong>Toán Lớp 1–5 (23 chặng · 776 câu):</strong> chọn 10 câu ngẫu nhiên, theo từng phần hoặc làm trọn bộ câu hỏi.</li>
               <li><strong>28 Đề kiểm tra bấm giờ:</strong> tự động nộp bài khi hết giờ, chấm thang điểm 10 kèm giải thích chi tiết từng câu.</li>
               <li><strong>Popup học tập tối giản:</strong> tự ẩn thanh điều hướng phụ khi học trên điện thoại để tập trung hơn.</li>
@@ -229,8 +310,96 @@
       </div>
     </section>
 
+    <!-- Interactive Games Showcase (FlowerQuest / ChibiParty!) -->
+    <section id="interactive-games" class="lp-section alt">
+      <div class="lp-container">
+        <div class="lp-section-head">
+          <span class="lp-eyebrow">🎉 FLOWERQUEST · CHIBIPARTY!</span>
+          <h2 class="lp-section-title">Trò chơi tương tác ChibiParty!</h2>
+          <p class="lp-section-sub">
+            Vừa học vừa chơi cực hào hứng cùng bạn bè với <strong>2 phòng giải đố đồng bộ thời gian thực</strong>, <strong>trò chơi Lật Thẻ Trí Nhớ (7×7)</strong> và <strong>4 mini-game chọn Random 2D</strong> hoạt họa Chibi sinh động.
+          </p>
+          <div style="margin-top:16px;">
+            <a href="/games" class="btn btn-primary">🎉 Mở Trung tâm Trò chơi ➔</a>
+          </div>
+        </div>
+
+        <div class="lp-games-grid">
+          <a href="/games?game=kahoot" class="lp-game-card">
+            <div class="lp-game-card-top">
+              <div class="lp-game-icon" style="background:#EDE9FE;border-color:#A78BFA;" aria-hidden="true">⚡</div>
+              <span class="lp-game-tag quiz">Phòng &amp; Đồng Bộ</span>
+            </div>
+            <h3>Đố Vui Tốc Độ (Kahoot)</h3>
+            <p>Tạo phòng nhiều slot Chibi, đồng bộ câu hỏi theo thời gian thực, tính điểm tốc độ và bục vinh quang!</p>
+            <span class="lp-game-cta">Mở Phòng ➔</span>
+          </a>
+
+          <a href="/games?game=blitz" class="lp-game-card">
+            <div class="lp-game-card-top">
+              <div class="lp-game-icon" style="background:#E0F2FE;border-color:#38BDF8;" aria-hidden="true">🏃</div>
+              <span class="lp-game-tag quiz">Phòng &amp; Đồng Bộ</span>
+            </div>
+            <h3>Nhanh Như Chớp (Đúng / Sai)</h3>
+            <p>Phòng thi phản xạ Đúng / Sai đồng bộ câu hỏi cho cả nhóm! Chibi chạy đua về đích cực vui.</p>
+            <span class="lp-game-cta">Mở Phòng ➔</span>
+          </a>
+
+          <a href="/games?game=memory" class="lp-game-card">
+            <div class="lp-game-card-top">
+              <div class="lp-game-icon" style="background:#FEF08A;border-color:#F59E0B;" aria-hidden="true">🃏</div>
+              <span class="lp-game-tag quiz">Học Từ Vựng</span>
+            </div>
+            <h3>Lật Thẻ Trí Nhớ (7×7)</h3>
+            <p>Lật từng cặp thẻ úp để ghép đúng từ Tiếng Anh và nghĩa Tiếng Việt trên bàn cờ 7×7 siêu thử thách!</p>
+            <span class="lp-game-cta">Chơi Ngay ➔</span>
+          </a>
+
+          <a href="/games?game=fishing" class="lp-game-card">
+            <div class="lp-game-card-top">
+              <div class="lp-game-icon" style="background:#BAE6FD;border-color:#0EA5E9;" aria-hidden="true">🎣</div>
+              <span class="lp-game-tag random">Random 2D</span>
+            </div>
+            <h3>Câu Cá (Gone Fishing)</h3>
+            <p>Những chú cá mang tên người chơi bơi dưới hồ! Tung cần câu để xem ai sẽ cắn câu may mắn.</p>
+            <span class="lp-game-cta">Chơi Ngay ➔</span>
+          </a>
+
+          <a href="/games?game=ufo" class="lp-game-card">
+            <div class="lp-game-card-top">
+              <div class="lp-game-icon" style="background:#E0E7FF;border-color:#6366F1;" aria-hidden="true">🛸</div>
+              <span class="lp-game-tag random">Random 2D</span>
+            </div>
+            <h3>Đĩa Bay Bắt Người</h3>
+            <p>Đĩa bay UFO quét đèn khắp đồng cỏ và phóng tia hút ngẫu nhiên 1 nhân vật Chibi trong danh sách!</p>
+            <span class="lp-game-cta">Chơi Ngay ➔</span>
+          </a>
+
+          <a href="/games?game=duck" class="lp-game-card">
+            <div class="lp-game-card-top">
+              <div class="lp-game-icon" style="background:#FEF08A;border-color:#EAB308;" aria-hidden="true">🦆</div>
+              <span class="lp-game-tag random">Random 2D</span>
+            </div>
+            <h3>Đua Vịt Chibi</h3>
+            <p>Các nhân vật Chibi cưỡi vịt cao su đua trên dòng sông với những pha bứt tốc kịch tính đến đích!</p>
+            <span class="lp-game-cta">Chơi Ngay ➔</span>
+          </a>
+
+          <a href="/games?game=claw" class="lp-game-card">
+            <div class="lp-game-card-top">
+              <div class="lp-game-icon" style="background:#FCE7F3;border-color:#EC4899;" aria-hidden="true">🕹️</div>
+              <span class="lp-game-tag random">Random 2D</span>
+            </div>
+            <h3>Máy Gắp Thú Chibi</h3>
+            <p>Thả cần gắp arcade tự động để gắp ngẫu nhiên 1 nhân vật Chibi may mắn trong tủ kính!</p>
+            <span class="lp-game-cta">Chơi Ngay ➔</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- 3-Step Student Flow -->
-    <section class="lp-section alt">
+    <section class="lp-section">
       <div class="lp-container">
         <div class="lp-section-head">
           <h2 class="lp-section-title">Bắt đầu học chỉ với 3 bước đơn giản</h2>
@@ -257,13 +426,13 @@
     </section>
 
     <!-- Single Student Login CTA Band -->
-    <section id="start-learning" class="lp-section">
+    <section id="start-learning" class="lp-section alt">
       <div class="lp-container">
         <div class="lp-student-cta-band">
           <div class="lp-student-cta-copy">
             <span class="role-badge student" style="align-self:flex-start;">CỔNG HỌC SINH ESMART-LEARNING</span>
             <h2>Sẵn sàng cùng em học vui mỗi ngày?</h2>
-            <p>Đăng nhập để <strong>Vào Lớp Học Ngay</strong> cùng thầy cô, chinh phục <strong>1.000 từ vựng Tiếng Anh</strong> và <strong>776 câu hỏi Toán Tiểu học Lớp 1–5</strong> kèm kiểm tra bấm giờ.</p>
+            <p>Đăng nhập để <strong>Vào Lớp Học Ngay</strong> cùng thầy cô, chinh phục <strong>2.000 từ vựng Tiếng Anh</strong> và <strong>776 câu hỏi Toán Tiểu học Lớp 1–5</strong> kèm kiểm tra bấm giờ.</p>
             <div id="portal-student-status" style="font-size:13px;font-weight:700;color:var(--ink-muted);">Một tài khoản lưu trọn sao thưởng, điểm kiểm tra &amp; lịch sử học tập.</div>
           </div>
           <div class="lp-student-cta-action">
@@ -282,11 +451,12 @@
       <div class="lp-footer-links">
         <a href="/home">Trang chủ</a>
         <a href="#course-intro">Khóa học</a>
+        <a href="/games">Trò chơi tương tác</a>
         <a href="/home/student">Đăng nhập Học sinh</a>
       </div>
     </div>
   </footer>
 
-  <script src="/js/portal.js?v=4"></script>
+  <script src="/js/portal.js?v=5"></script>
 </body>
 </html>

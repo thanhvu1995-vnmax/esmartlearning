@@ -157,12 +157,12 @@
           <article class="role-card">
             <div>
               <div class="role-card-head">
-                <span class="role-badge practice">TỰ ÔN TẠI NHÀ · 1.000 TỪ VỰNG</span>
+                <span class="role-badge practice">TỰ ÔN TẠI NHÀ · 2.000 TỪ VỰNG</span>
               </div>
               <h2 class="role-title">🇬🇧 Bài Tập Tiếng Anh</h2>
-              <p class="role-desc">Kho 10 chủ đề từ vựng (Sức khỏe, Âm nhạc, Giáo dục, Phim ảnh, Thể thao, Con người, Nghề nghiệp, Thời trang, Giao thông, Thời tiết).</p>
+              <p class="role-desc">Kho 20 chủ đề từ vựng (Sức khỏe, Âm nhạc, Giáo dục, Văn hóa &amp; Xã hội, Địa lý, Sinh học, Công nghệ thông tin, Ẩm thực, Môi trường, Vũ trụ...).</p>
               <ul class="role-features" style="margin-top:12px;">
-                <li>Đã học tích lũy: <strong>${totalLearned} / 1.000 từ</strong></li>
+                <li>Đã học tích lũy: <strong>${totalLearned} / 2.000 từ</strong></li>
                 <li>Mục tiêu hôm nay: <strong>${todayTotal} / ${dailyGoal} từ</strong> (${goalPct}%)</li>
                 <li>Popup học tập tối giản cho điện thoại, Flashcard đố vui &amp; Điền từ</li>
               </ul>
@@ -173,7 +173,7 @@
 
             <div class="form-stack">
               <div class="topic-quick-chips">
-                <a href="/practice.html" class="topic-quick-chip">📚 10 Chủ đề (1.000 từ)</a>
+                <a href="/practice.html" class="topic-quick-chip">📚 20 Chủ đề (2.000 từ)</a>
                 <a href="/practice.html?tab=stats" class="topic-quick-chip">📊 Biểu đồ &amp; Lịch sử</a>
               </div>
               <a href="/practice.html" class="btn btn-green" style="min-height:44px;">Mở Bài Tập Tiếng Anh ➔</a>

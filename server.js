@@ -14,6 +14,7 @@ const data = require("./data");
 const practiceData = require("./public/js/practice-data");
 const mathData = require("./public/js/math-data");
 const dbStore = require("./data/db-store");
+const { handleRoomsRequest } = require("./data/games-room-handler");
 
 const PORT = Number(process.env.PORT || 3000);
 const CENTER_ADMIN_USER = (process.env.CENTER_ADMIN_USER || "admin_gv").trim().toLowerCase();
@@ -286,6 +287,9 @@ const server = http.createServer(async (req, res) => {
   }
   if (req.method === "GET" && pathname === "/math") {
     return serveStatic(res, "math.html");
+  }
+  if (req.method === "GET" && (pathname === "/games" || pathname === "/games/")) {
+    return serveStatic(res, "games/index.html");
   }
 
   // 2. Healthcheck (AWS EC2 / Docker / ALB)
@@ -768,6 +772,11 @@ const server = http.createServer(async (req, res) => {
       }
     });
     return;
+  }
+
+  // 7b. Interactive Games (FlowerQuest / ChibiParty) Real-Time Room Sync APIs
+  if (pathname === "/api/rooms" || pathname.startsWith("/api/rooms/")) {
+    return handleRoomsRequest(req, res, pathname);
   }
 
   // 8. Static Assets in /public

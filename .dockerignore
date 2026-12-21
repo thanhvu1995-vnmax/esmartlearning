@@ -7,3 +7,4 @@ node_modules
 *.log
 data/practice-store.json
 data/teachers-fallback.json
+data/math-fallback.json

@@ -24,3 +24,4 @@ Thumbs.db
 # Local fallback JSON runtime data (do not commit user/session data)
 data/practice-store.json
 data/teachers-fallback.json
+data/math-fallback.json

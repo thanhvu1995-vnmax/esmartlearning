@@ -164,13 +164,16 @@
     const rangeLearnedTotal = series.reduce((s, d) => s + d.learned, 0);
     const rangeReviewedTotal = series.reduce((s, d) => s + d.reviewed, 0);
 
+    const totalTopics = topics.length;
+    const totalTargetWords = (totalTopics * 100).toLocaleString("vi-VN");
+
     return `
       <div class="stats-dashboard">
         <!-- KPI Cards -->
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-label">📚 Tổng từ đã học</div>
-            <div class="kpi-val">${stats.totalLearned || 0} <span class="kpi-sub">/ 1.000</span></div>
+            <div class="kpi-val">${stats.totalLearned || 0} <span class="kpi-sub">/ ${totalTargetWords}</span></div>
             <div class="kpi-foot">Đã ghi nhận vào kho nhớ cá nhân</div>
           </div>
           <div class="kpi-card">
@@ -217,11 +220,11 @@
           </div>
         </div>
 
-        <!-- 10-Topic Mastery Breakdown -->
+        <!-- Topic Mastery Breakdown -->
         <div class="stats-panel">
           <div class="stats-panel-head">
             <div>
-              <h3 class="stats-panel-title">🗂️ Tiến độ theo 10 chủ đề từ vựng</h3>
+              <h3 class="stats-panel-title">🗂️ Tiến độ theo ${totalTopics} chủ đề từ vựng</h3>
               <p class="stats-panel-sub">Mỗi chủ đề gồm 100 từ chia thành 10 bài nhỏ.</p>
             </div>
           </div>
@@ -260,7 +263,7 @@
                 <option value="review" ${historyFilter === "review" ? "selected" : ""}>🔁 Từ đã học lại</option>
               </select>
               <select data-act="hist-filter-topic" aria-label="Lọc theo chủ đề" class="compact-select">
-                <option value="all" ${historyTopic === "all" ? "selected" : ""}>Tất cả 10 chủ đề</option>
+                <option value="all" ${historyTopic === "all" ? "selected" : ""}>Tất cả ${totalTopics} chủ đề</option>
                 ${topics.map((t) => `<option value="${esc(t.id)}" ${historyTopic === t.id ? "selected" : ""}>${esc(t.icon)} ${esc(t.title)}</option>`).join("")}
               </select>
             </div>

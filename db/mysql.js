@@ -107,15 +107,15 @@ async function initSchema(activePool = getPool()) {
     await activePool.query(stmt);
   }
 
-  // Seed default teacher if missing
-  const defaultTeacherUser = (process.env.DEFAULT_TEACHER_USER || "teacher").trim().toLowerCase();
-  const defaultTeacherPass = (process.env.TEACHER_PIN || "esmart2026").trim();
-  const [tRows] = await activePool.query("SELECT id FROM teachers WHERE username = ?", [defaultTeacherUser]);
+  // Seed sample Center Admin teacher (can create/manage center verification codes) if missing
+  const adminUser = (process.env.CENTER_ADMIN_USER || "admin_gv").trim().toLowerCase();
+  const adminPass = (process.env.CENTER_ADMIN_PASSWORD || "ZenEdu@2026!").trim();
+  const [tRows] = await activePool.query("SELECT id FROM teachers WHERE username = ?", [adminUser]);
   if (tRows.length === 0) {
-    const { salt, hash } = hashSecret(defaultTeacherPass);
+    const { salt, hash } = hashSecret(adminPass);
     await activePool.query(
-      "INSERT INTO teachers (username, display_name, email, password_salt, password_hash, role) VALUES (?, ?, ?, ?, ?, 'teacher')",
-      [defaultTeacherUser, "Giảng viên ESmart-Learning", "teacher@esmart-learning.edu.vn", salt, hash]
+      "INSERT INTO teachers (username, display_name, email, password_salt, password_hash, role) VALUES (?, ?, ?, ?, ?, 'center_admin')",
+      [adminUser, "Quản trị Giảng viên (Trung tâm)", "admin@zenedu.pro.vn", salt, hash]
     );
   }
 
